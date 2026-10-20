@@ -1,0 +1,474 @@
+<!doctype html>
+<!-- Wichita, Kansas · October 19, 2026 · the day I took my Shahada · a pixel-art story for Yomna · © 2026 Mathew (Abdurrahman). All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0a22">
+<meta name="author" content="Mathew">
+<title>Wichita, Kansas · October 19, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Silkscreen&display=block" rel="stylesheet">
+<style>
+:root { --gold: #ffd75e; --ink: #fff6e6; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0d0a22; overflow: hidden; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+#cv { position: fixed; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+#veil { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity 1.2s ease; }
+#veil.on { opacity: 1; }
+#say.low { top: auto; bottom: max(7vh, 22px); }
+#say { position: fixed; left: 0; right: 0; top: max(4vh, 14px); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 16px; pointer-events: none; text-align: center; }
+.ln { max-width: 860px; opacity: 0; transform: translateY(6px); transition: opacity 1.6s ease, transform 1.6s ease; padding: 6px 26px;
+  background: radial-gradient(ellipse at center, rgba(8,6,24,.72) 0%, rgba(8,6,24,.42) 55%, transparent 78%); }
+.ln.on { opacity: 1; transform: none; }
+.ln.kick { font: 400 clamp(11px, 1.7vh, 15px)/1.6 'Silkscreen', monospace; letter-spacing: .14em; text-transform: uppercase; color: #ffe2a0; }
+.ln.say { font: italic 500 clamp(19px, 3.2vh, 30px)/1.4 'Cormorant Garamond', serif; text-shadow: 0 1px 8px #000a; }
+.ln.big { font: 600 clamp(42px, 8vh, 78px)/1.15 'Cormorant Garamond', serif; color: var(--gold); text-shadow: 0 0 24px #ffb84a99, 0 2px 10px #000c; letter-spacing: .02em; }
+.ln.shah { font: 600 clamp(20px, 3.4vh, 32px)/1.4 'Cormorant Garamond', serif; color: #fff1c8; text-shadow: 0 0 18px #ffcf6a88, 0 1px 8px #000c; }
+#end { position: fixed; inset: 0; z-index: 7; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: max(9vh, 30px); gap: 6px; text-align: center; pointer-events: none; opacity: 0; transition: opacity 2s ease; }
+#end.on { opacity: 1; pointer-events: auto; }
+#end .t { font: 400 clamp(12px, 1.9vh, 16px)/1.6 'Silkscreen', monospace; letter-spacing: .16em; color: #ffe2a0; text-transform: uppercase; }
+#end .n { font: 600 clamp(28px, 5vh, 46px)/1.2 'Cormorant Garamond', serif; color: var(--gold); text-shadow: 0 0 20px #ffb84a88; }
+#end .s { font: italic 500 clamp(16px, 2.5vh, 22px)/1.4 'Cormorant Garamond', serif; }
+#end .ws { padding: 10px 30px; background: radial-gradient(ellipse at center, rgba(8,6,24,.78) 0%, rgba(8,6,24,.45) 60%, transparent 80%); }
+.btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+.btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 9px 22px; border-radius: 4px; border: 2px solid #ffd75e; color: #ffd75e; background: #120c2ccc; font: 400 13px 'Silkscreen', monospace; letter-spacing: .08em; text-decoration: none; box-shadow: 0 0 0 2px #120c2c, 0 0 18px #ffd75e44; }
+.btn:hover { background: #ffd75e; color: #120c2c; }
+#start { position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px;
+  background: radial-gradient(ellipse at 50% 60%, #3a2a6a 0%, #120c2c 70%); transition: opacity 1.6s ease; }
+#start.gone { opacity: 0; pointer-events: none; }
+#start .k { font: 400 clamp(12px, 2vh, 16px) 'Silkscreen', monospace; letter-spacing: .2em; color: #ffe2a0; margin: 0; }
+#start .h { font: 600 clamp(34px, 7vh, 60px)/1.15 'Cormorant Garamond', serif; color: var(--gold); margin: 0; text-shadow: 0 0 26px #ffb84a77; }
+#start .s { font: italic 500 clamp(16px, 2.6vh, 22px) 'Cormorant Garamond', serif; margin: 0 0 10px; color: #f0e2ff; }
+#go { all: unset; cursor: pointer; padding: 12px 34px; border: 3px solid #ffd75e; color: #ffd75e; font: 400 clamp(15px, 2.4vh, 20px) 'Silkscreen', monospace; letter-spacing: .14em; box-shadow: 0 0 0 3px #120c2c, 0 0 30px #ffd75e55; animation: pulse 2.4s ease-in-out infinite; }
+#go:hover { background: #ffd75e; color: #120c2c; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 3px #120c2c, 0 0 52px #ffd75e99; } }
+#start .p { font: italic 500 15px 'Cormorant Garamond', serif; color: #cdbdf0; margin-top: 8px; }
+#flash { position: fixed; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 40%, #fffaf0 0%, #ffe8a8 45%, #e0a83a 100%); }
+#film { position: fixed; inset: 0; z-index: 6; opacity: 0; pointer-events: none; transition: opacity 1.4s ease; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #3a2a5e 0%, #160f30 55%, #07051a 100%); }
+#film.on { opacity: 1; pointer-events: auto; }
+#film .rays { position: absolute; left: 50%; top: 46%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; background: repeating-conic-gradient(from 0deg, #ffd75e16 0deg 5deg, transparent 5deg 15deg); animation: spin 90s linear infinite;
+  -webkit-mask: radial-gradient(circle, #000 0%, transparent 45%); mask: radial-gradient(circle, #000 0%, transparent 45%); }
+@keyframes spin { to { transform: rotate(360deg); } }
+#film .fstage, #film .cstage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 1.6vh, 16px); padding: 16px; text-align: center; transition: opacity 1.4s ease, transform 1.8s cubic-bezier(.2,.8,.2,1); }
+#film .fstage { opacity: 0; transform: scale(.9); }
+#film.on .fstage { opacity: 1; transform: none; transition-delay: .5s; }
+#film .cstage { opacity: 0; transform: scale(1.04); pointer-events: none; }
+#film.cert .fstage { opacity: 0; transform: scale(.94); transition-delay: 0s; pointer-events: none; }
+#film.on.cert .cstage { opacity: 1; transform: none; pointer-events: auto; transition-delay: .9s; }
+#film:not(.on), #film:not(.on) * { pointer-events: none !important; }
+#film .fk { font: 400 clamp(11px, 1.7vh, 15px)/1.5 'Silkscreen', monospace; letter-spacing: .16em; text-transform: uppercase; color: #ffe2a0; }
+#film .fcap { font: italic 500 clamp(17px, 2.8vh, 26px)/1.4 'Cormorant Garamond', serif; color: var(--ink); text-shadow: 0 1px 8px #000a; }
+#film .arch { position: relative; height: min(70vh, calc(84vw * 16 / 9)); aspect-ratio: 9 / 16; border: 4px solid #ffd75e; border-radius: 50% 50% 6px 6px / 16% 16% 6px 6px; overflow: hidden; background: #07051a;
+  box-shadow: 0 0 0 4px #120c2c, 0 0 0 8px #b8862e, 0 0 70px #ffd75e66, 0 0 160px #ffb84a33; }
+#film video { width: 100%; height: 100%; object-fit: cover; display: block; }
+#fplay { all: unset; position: absolute; inset: 0; display: none; place-items: center; cursor: pointer; background: #07051a66; }
+#fplay.on { display: grid; }
+#fplay span { width: 70px; height: 70px; display: grid; place-items: center; border: 3px solid #ffd75e; background: #120c2ccc; box-shadow: 0 0 30px #ffd75e66; }
+#fplay span::after { content: ''; margin-left: 6px; border-left: 20px solid #ffd75e; border-top: 13px solid transparent; border-bottom: 13px solid transparent; }
+#film .cframe { padding: 10px; background: linear-gradient(135deg, #ffe9a0, #b88420 25%, #6e4508 50%, #e0b040 75%, #8a5a10); box-shadow: 0 0 0 3px #120c2c, 0 18px 50px #000a, 0 0 60px #ffd75e44; }
+#film .cframe img { display: block; max-width: min(86vw, 860px); max-height: 62vh; width: auto; height: auto; border: 3px solid #2a0c52; }
+#skip { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 8; opacity: 0; pointer-events: none; transition: opacity .8s; }
+#skip.on { opacity: .85; pointer-events: auto; }
+#home { position: fixed; left: max(12px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 8; opacity: .5; }
+body.playing #home, body.started #home { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="veil"></div>
+<div id="say"></div>
+<div id="flash"></div>
+<div id="film"><div class="rays"></div>
+  <div class="fstage"><div class="fk">Islamic Society of Wichita · October 19, 2026</div>
+    <div class="arch"><video id="fv" src="my_shahada.mp4" poster="my_shahada_poster.jpg" playsinline preload="auto"></video><button id="fplay" aria-label="Play"><span></span></button></div>
+    <div class="fcap">This is me, saying it.</div></div>
+  <div class="cstage"><div class="fk">Certificate of Shahada</div>
+    <div class="cframe"><img src="certificate.jpg" alt="My certificate of Shahada"></div>
+    <div class="fcap">October 19, 2026. Official.</div><div class="btns" style="margin-top:0"><button class="btn" id="fgo">Continue</button><button class="btn" id="fend" hidden>Skip to the end &#9654;&#9654;</button></div></div></div>
+<div id="end"><div class="ws"><div class="t">Wichita, Kansas · October 19, 2026</div><div class="n">Abdurrahman</div><div class="s">the day I said it out loud</div></div>
+  <div class="btns"><button class="btn" id="again">Watch again</button><a class="btn" href="../?from=wichita">Back to your page</a></div></div>
+<div id="start"><p class="k">Wichita · Kansas</p><p class="h">October 19, 2026</p><p class="s">the day I took my Shahada, the way I lived it</p><button id="go">Begin</button><p class="p">please watch it all the way to the end</p></div>
+<button class="btn" id="skip">Skip to the video &#9654;</button>
+<a class="btn" id="home" href="../?from=wichita">Back</a>
+
+<script>
+// © 2026 Mathew (Abdurrahman). Every pixel is painted by code: the Islamic Society of Wichita (teal copper dome on a tan drum, ribbed tan walls,
+// teal standing-seam roofs, tall pointed-arch windows, the entrance wing + its sign, the white three-tier fountain on its flagstone plaza),
+// and Kansas around it: wheat, sunflowers, a prairie road, red barns, a grain elevator, cottonwoods in October colour, a sky from sunrise to night.
+(() => {
+const cv = document.getElementById('cv'), g = cv.getContext('2d', { alpha: false });
+let W = 320, H = 180, SC = 4, G = 140;
+function size() { const iw = innerWidth, ih = innerHeight; if (iw / ih >= 1.25) { H = 224; W = Math.round(H * iw / ih); } else { W = 196; H = Math.round(W * ih / iw); }
+  SC = iw / W; cv.width = W; cv.height = H; G = iw / ih >= 1.25 ? H - 44 : Math.round(H * .64); g.imageSmoothingEnabled = false; }   // tall phones: the ground sits higher, more Kansas below
+addEventListener('resize', size); size();
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; return [c, x]; };
+const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t)), rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+const H1 = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+
+// ---- a 3x5 pixel font (for the signs)
+const FONT = { A: '010101111101101', B: '110101110101110', C: '011100100100011', D: '110101101101110', E: '111100110100111', F: '111100110100100', G: '011100101101011', H: '101101111101101', I: '111010010010111', K: '101101110101101', L: '100100100100111', M: '101111111101101', N: '110101101101101', O: '010101101101010', P: '110101110100100', R: '110101110101101', S: '011100010001110', T: '111010010010010', U: '101101101101111', W: '101101111111101', Y: '101101010010010', 0: '111101101101111', 1: '010110010010111', 2: '110001010100111', 3: '110001010001110', 4: '101101111001001', 5: '111100110001110', '>': '100010001010100', ' ': '000000000000000', '.': '000000000000010', '!': '010010010000010', '?': '110001010000010' };
+function txt(x, s, X, Y, col) { x.fillStyle = col; let cx = X; for (const ch of s) { const f = FONT[ch] || FONT[' ']; for (let i = 0; i < 15; i++) if (f[i] === '1') x.fillRect(cx + i % 3, Y + (i / 3 | 0), 1, 1); cx += 4; } }
+const txtW = s => s.length * 4 - 1;
+
+// ---- palettes (daylight; the sky grade does the time of day)
+const TAN = ['#7d6c50', '#97845f', '#ad9a72', '#c2b088', '#d4c49c', '#e4d6b2'], TEAL = ['#23504c', '#2f6560', '#3f7a74', '#55958c', '#74b0a5', '#a4d2c6'];
+const DOME = ['#1d4442', '#285a56', '#357068', '#46887e', '#62a497', '#8ec6b8', '#c8ebdf'], STONE = ['#4e3a2c', '#654c3a', '#7e624c', '#977a60'];
+const GLASS = ['#15202f', '#22344a', '#33506c', '#4a6e8e'], WHITE = ['#9a9a9c', '#bdbcb8', '#d8d6d0', '#efede6', '#ffffff'];
+const LEAF_O = ['#7a3a12', '#a85418', '#d07a22', '#eaa23a', '#f6c860'], LEAF_G = ['#3a5a24', '#4e7430', '#66903c', '#86ac4c'], BARK = ['#3a2a1e', '#523a28'];
+const WHEAT = ['#8a6a2a', '#b08a38', '#d0a84a', '#e6c464', '#f4dc8a'], GRASS = ['#4a6a2c', '#5c8034', '#76983e', '#93b04c'];
+
+// ================= THE MOSQUE (one sprite, origin = ground centre) =================
+const MOS = (() => {
+  const w = 300, h = 150, ox = 160, oy = 130, [c, x] = mk(w, h), [e, ex] = mk(w, h);   // e = what glows at night
+  const R = (X, Y, ww, hh, col) => { x.fillStyle = col; x.fillRect(ox + X, oy + Y, ww, hh); }, P = (X, Y, col) => R(X, Y, 1, 1, col);
+  const E = (X, Y, ww, hh, col) => { ex.fillStyle = col; ex.fillRect(ox + X, oy + Y, ww, hh); };
+  const ribbed = (x0, x1, y0, y1, k = 0) => { for (let X = x0; X <= x1; X++) { const rib = ((X + 400) % 3 === 0), lit = (X - x0) / (x1 - x0 + 1); for (let Y = y0; Y <= y1; Y++) { let i = 3 - (lit > .8 ? 1 : 0) + k; if (rib) i += 1; if (Y === y0) i += 1; P(X, Y, TAN[Math.max(0, Math.min(5, i))]); } } };
+  const archWin = (X, Y, ww, hh, lit) => {   // a tall pointed-arch window with a tan frame, dark glass, a glazing bar; it glows warm at night
+    const cx = X + ww / 2; for (let yy = 0; yy < hh; yy++) { const t = yy / (ww * .9); const half = yy < ww * .9 ? ww / 2 * Math.sqrt(Math.max(0, 1 - (1 - t) * (1 - t))) : ww / 2;
+      for (let xx = Math.ceil(cx - half); xx < cx + half; xx++) { const edge = xx <= Math.ceil(cx - half) || xx >= Math.floor(cx + half - .01) || yy === hh - 1; P(xx, Y + yy, edge ? TAN[1] : GLASS[(yy + xx) % 7 === 0 ? 3 : yy < 3 ? 2 : 1]); if (!edge && lit) E(xx, Y + yy, 1, 1, yy % 5 === 2 ? '#c88a3a' : '#ffcf7a'); } }
+    for (let yy = 3; yy < hh - 1; yy++) P(Math.round(cx) - 1 + (ww % 2), Y + yy, TAN[2]); R(X - 1, Y + hh, ww + 2, 1, TAN[4]); };
+  const roofBand = (x0, x1, y, hh) => { for (let X = x0; X <= x1; X++) for (let k = 0; k < hh; k++) P(X, y - k, TEAL[k === 0 ? 1 : X % 4 === 0 ? 2 : 3 + (k === hh - 1 ? 1 : 0)]); R(x0, y + 1, x1 - x0 + 1, 1, '#00000055'); };
+  // --- the prayer hall (the big box), its raised clerestory, the drum + the dome
+  ribbed(-34, 96, -60, -1); R(-34, -4, 131, 4, STONE[2]); R(-34, -4, 131, 1, STONE[3]);
+  roofBand(-37, 99, -60, 3);
+  ribbed(-14, 82, -74, -63, -1); roofBand(-16, 84, -74, 2); for (let X = -8; X < 80; X += 11) { R(X, -70, 6, 4, GLASS[1]); R(X, -70, 6, 1, GLASS[3]); E(X, -70, 6, 4, '#ffd88a'); }
+  // the octagonal drum with its little windows
+  for (let X = 18; X <= 52; X++) for (let Y = -88; Y <= -75; Y++) { const f = X < 24 ? 1 : X > 46 ? 2 : X < 30 ? 3 : 4; P(X, Y, TAN[f + (Y === -88 ? 1 : 0)]); }
+  for (const X of [26, 33, 40]) { R(X, -85, 3, 6, GLASS[1]); R(X, -85, 3, 1, TAN[5]); E(X, -84, 3, 5, '#ffe2a0'); }
+  roofBand(16, 54, -75, 1); R(17, -89, 37, 1, TAN[5]);
+  // the dome: teal copper, vertical ribs, a sunlit shoulder, a ring at its base, the finial + crescent
+  { const cx = 35, by = -89, rx = 19, ry = 21; for (let yy = 0; yy <= ry; yy++) { const t = yy / ry, half = rx * Math.sqrt(1 - t * t) * (t < .15 ? 1 : 1 - (t - .15) * .05);
+      for (let xx = -Math.floor(half); xx <= Math.floor(half); xx++) { const u = xx / rx, light = .55 - u * .5 + (1 - t) * .15 - t * .3, rib = Math.abs(Math.round(Math.asin(Math.max(-1, Math.min(1, u))) * 4.2) - Math.asin(Math.max(-1, Math.min(1, u))) * 4.2) < .14;
+        let i = Math.round(light * 6); if (rib) i -= 2; if (Math.abs(xx) === Math.floor(half)) i = 0; P(cx + xx, by - yy, DOME[Math.max(0, Math.min(6, i))]); } }
+    R(cx - 20, by, 41, 2, DOME[1]); R(cx - 20, by, 41, 1, DOME[4]);
+    // the finial: a gold spire with two globes, topped by an upward crescent (no crossbar anywhere)
+    const GD = ['#7a5a14', '#c9a032', '#ffd75e', '#fff0b0'], top = by - ry;
+    R(cx, top - 3, 1, 3, GD[1]);
+    R(cx - 1, top - 6, 3, 3, GD[1]); P(cx - 1, top - 6, GD[3]); P(cx, top - 6, GD[2]); P(cx + 1, top - 4, GD[0]);   // the big globe
+    P(cx, top - 7, GD[1]); R(cx - 1, top - 9, 2, 2, GD[2]); P(cx + 1, top - 9, GD[1]); P(cx + 1, top - 8, GD[0]); P(cx, top - 10, GD[1]);   // the small globe + tip
+    ['X.......X', 'XX.....XX', '.XX...XX.', '.XXXXXXX.', '..XXXXX..'].forEach((row, r) => [...row].forEach((ch, k) => { if (ch === 'X') P(cx - 4 + k, top - 15 + r, r === 4 || k >= 7 || (k === 6 && r === 3) ? GD[1] : GD[2]); }));   // the crescent, horns up
+    P(cx - 4, top - 15, GD[3]); P(cx - 3, top - 14, GD[3]); P(cx - 2, top - 12, GD[3]); }
+  // depth: soft shadow under the eaves, horizontal panel seams, the shaded return wall on the right, a contact shadow at the base
+  for (const [x0, x1, y] of [[-34, 96, -59], [-14, 82, -73], [-124, -35, -35]]) for (let k = 0; k < 3; k++) { x.fillStyle = `rgba(40,28,10,${.22 - k * .07})`; x.fillRect(ox + x0, oy + y + k, x1 - x0 + 1, 1); }
+  for (const [x0, x1, y0, y1] of [[-34, 96, -60, -4], [-124, -35, -36, -4]]) for (let Y = y0 + 14; Y < y1; Y += 14) { x.fillStyle = 'rgba(60,44,20,.18)'; x.fillRect(ox + x0, oy + Y, x1 - x0 + 1, 1); x.fillStyle = 'rgba(255,245,220,.12)'; x.fillRect(ox + x0, oy + Y + 1, x1 - x0 + 1, 1); }
+  for (let X = 97; X <= 104; X++) for (let Y = -57 + (X - 97); Y <= -1; Y++) P(X, Y, TAN[(X % 3 === 0) ? 1 : 0]); for (let X = 97; X <= 105; X++) P(X, -58 + (X - 97), TEAL[1]);
+  x.fillStyle = 'rgba(20,14,6,.35)'; x.fillRect(ox - 126, oy - 1, 232, 1);
+  // tall pointed-arch windows down the hall
+  for (let X = -26; X < 92; X += 13) archWin(X, -34, 7, 26, true);
+  // --- the entrance wing (lower, its own teal hip roof) + the portico + the sign
+  ribbed(-124, -35, -36, -1, -1); R(-124, -4, 90, 4, STONE[2]); R(-124, -4, 90, 1, STONE[3]);
+  for (let X = -126; X <= -33; X++) { const k = Math.min(X + 126, -33 - X, 6); for (let Y = -36 - k; Y <= -36; Y++) P(X, Y, TEAL[Y === -36 - k ? 4 : (X % 4 === 0) ? 2 : 3]); } R(-126, -35, 94, 1, '#00000055');
+  for (let X = -118; X < -40; X += 12) if (X < -104 || X > -86) archWin(X, -27, 6, 19, true);
+  // portico: square stone pillars, a deep shaded porch, the glass doors, the sign band
+  R(-108, -30, 30, 30, '#3a2c22'); R(-109, -32, 32, 3, STONE[1]); R(-109, -32, 32, 1, STONE[3]);
+  R(-108, -29, 3, 29, STONE[2]); R(-81, -29, 3, 29, STONE[1]); R(-108, -29, 1, 29, STONE[3]);
+  R(-102, -20, 18, 20, GLASS[0]); for (let X = -102; X < -84; X += 6) R(X, -20, 1, 20, '#8a8a8a'); R(-102, -20, 18, 1, '#a0a0a0'); E(-101, -19, 16, 18, '#ffe7b0');
+  // the sign band over the porch: ISLAMIC SOCIETY / OF WICHITA
+  { const l1 = 'ISLAMIC SOCIETY', l2 = 'OF WICHITA'; const s = (str, Y) => { const ww = txtW(str); txt(x, str, ox - 93 - (ww >> 1), oy + Y, '#f6e8c8'); }; R(-126, -44, 66, 13, '#5a3e2c'); R(-126, -44, 66, 1, '#7a5a40'); R(-126, -32, 66, 1, '#2a1a12'); R(-127, -44, 1, 13, '#2a1a12'); R(-60, -44, 1, 13, '#2a1a12'); s(l1, -42); s(l2, -37); }
+  // a few small details: downspouts, wall lamps, the HVAC on the roof, a flagless pole by the door
+  for (const X of [-34, 96, -124]) R(X, -58, 1, 56, TAN[1]); for (const X of [-110, -76]) { R(X, -24, 1, 2, '#2a2a2a'); E(X - 1, -25, 3, 3, '#ffe6a8'); }
+  R(60, -79, 8, 4, '#8a8f92'); R(60, -79, 8, 1, '#b6bcbe');
+  return { c, e, ox, oy, w, h, door: [-93, 0] };
+})();
+
+// ================= KANSAS: sprites =================
+function treeSprite(seed, r, autumn) { const s = r * 2 + 6, [c, x] = mk(s * 2, s * 2 + 18), cx = s, cy = s; const pal = autumn ? LEAF_O : LEAF_G;
+  for (let k = 0; k < 18; k++) x.fillStyle = BARK[k % 2], x.fillRect(cx - 1 + (k > 9 ? 1 : 0), cy + r * .3 + k, 3, 1);
+  for (let i = 0; i < 9; i++) { const a = H1(seed + i) * 6.28, d = H1(seed + i + 40) * r * .55, bx = cx + Math.cos(a) * d, by = cy + Math.sin(a) * d * .7, br = r * (.5 + H1(seed + i + 9) * .25);
+    for (let yy = -br; yy <= br; yy++) for (let xx = -br; xx <= br; xx++) { if (xx * xx + yy * yy > br * br) continue; const l = (-xx - yy) / br * .5 + .5 + (H1(seed + xx * 7 + yy * 13) - .5) * .5;
+      x.fillStyle = pal[Math.max(0, Math.min(pal.length - 1, Math.round(l * (pal.length - 1))))]; x.fillRect(Math.round(bx + xx), Math.round(by + yy), 1, 1); } }
+  return { c, ax: cx, ay: cy + r * .3 + 18 }; }
+const TREES = [treeSprite(3, 13, true), treeSprite(17, 11, true), treeSprite(29, 15, false), treeSprite(41, 10, true), treeSprite(57, 12, true)];
+const FOUNT = (() => { const [c, x] = mk(40, 30), R = (X, Y, w, h, col) => { x.fillStyle = col; x.fillRect(X, Y, w, h); };
+  for (let yy = 0; yy < 5; yy++) { const w = 34 - Math.abs(yy - 2) * 2; R(20 - w / 2, 24 + yy, w, 1, yy === 0 ? WHITE[4] : WHITE[2 - (yy > 2 ? 1 : 0)]); }
+  R(5, 24, 30, 2, WHITE[3]); R(6, 25, 28, 1, '#7aa6c0');
+  R(18, 14, 4, 10, WHITE[2]); R(18, 14, 1, 10, WHITE[4]); for (let yy = 0; yy < 3; yy++) { const w = 18 - yy * 2; R(20 - w / 2, 13 + yy, w, 1, WHITE[3 - yy]); }
+  R(19, 6, 2, 7, WHITE[2]); R(13, 6, 14, 2, WHITE[3]); R(14, 7, 12, 1, WHITE[1]); R(19, 1, 2, 5, WHITE[3]); R(18, 0, 4, 2, WHITE[4]);
+  return c; })();
+function carSprite(col) { const [c, x] = mk(26, 12), R = (X, Y, w, h, cc) => { x.fillStyle = cc; x.fillRect(X, Y, w, h); };
+  R(2, 5, 22, 4, col[1]); R(2, 5, 22, 1, col[2]); R(6, 1, 13, 5, col[1]); R(7, 2, 5, 3, GLASS[2]); R(13, 2, 5, 3, GLASS[2]); R(7, 2, 5, 1, GLASS[3]); R(1, 6, 1, 2, col[0]); R(24, 6, 1, 2, '#ffe0a0');
+  R(4, 8, 5, 4, '#1a1a1a'); R(17, 8, 5, 4, '#1a1a1a'); R(5, 9, 3, 2, '#7a7a7a'); R(18, 9, 3, 2, '#7a7a7a'); R(2, 8, 22, 1, col[0]); return c; }
+// MY car: a white 2019 RAV4 (boxy, black roof rails, black wheel-arch cladding, sharp headlights, the kicked-up rear window) on 20-inch black wheels. Faces right.
+const CAR = (() => { const [c, x] = mk(30, 15), R = (X, Y, w, h, cc) => { x.fillStyle = cc; x.fillRect(X, Y, w, h); }, P = (X, Y, cc) => R(X, Y, 1, 1, cc);
+  const WH = ['#8a8c90', '#b8babc', '#dadbdc', '#eeeeec', '#ffffff'], BLK = '#18181b', TINT = '#1a2230';
+  R(7, 0, 14, 1, BLK); P(16, 0, BLK);                                                                   // roof rails + shark-fin antenna
+  [[6, 21], [5, 22], [4, 23], [3, 24], [2, 25]].forEach(([l, r], i) => R(l, 1 + i, r - l + 1, 1, WH[3]));   // the cabin (rear hatch + windshield both raked)
+  R(6, 1, 16, 1, WH[4]);
+  [[6, 21], [5, 22], [4, 23]].forEach(([l, r], i) => R(l, 2 + i, r - l + 1, 1, TINT));                 // tinted glass all round
+  R(7, 2, 4, 1, '#34465a'); R(14, 2, 3, 1, '#34465a'); R(21, 2, 1, 1, '#4a5e74'); R(22, 3, 1, 1, '#4a5e74'); R(23, 4, 1, 1, '#4a5e74');   // sky reflections
+  R(13, 2, 1, 3, '#0c0c10'); R(19, 2, 1, 3, WH[3]); R(18, 3, 1, 2, WH[3]); P(17, 4, WH[3]);         // black B-pillar, white C-pillar + the RAV4 kick-up
+  R(1, 5, 28, 6, WH[3]); R(2, 5, 24, 1, WH[4]); R(25, 5, 3, 1, WH[2]);                                // body + shoulder, the hood dropping to the nose
+  R(2, 7, 25, 1, WH[2]); R(2, 9, 26, 2, WH[1]); R(1, 8, 1, 3, WH[1]);                                 // the character crease + lower body shade
+  P(11, 6, '#9a9c9e'); P(17, 6, '#9a9c9e'); R(21, 5, 2, 1, BLK);                                     // door handles, mirror
+  R(26, 6, 3, 1, '#eaf6ff'); P(25, 6, BLK); R(27, 7, 2, 1, BLK); R(28, 8, 2, 2, BLK); R(27, 10, 3, 1, '#2a2a2e'); P(29, 6, '#ffffff');   // angular LED headlight, big black grille
+  R(1, 6, 2, 1, '#d42430'); P(1, 7, '#8a1018'); R(1, 10, 3, 1, '#2a2a2e');                           // tail light, rear bumper
+  R(11, 10, 8, 1, BLK);                                                                               // black rocker cladding
+  for (const cx of [7, 23]) { for (let yy = -5; yy <= 4; yy++) for (let xx = -5; xx <= 5; xx++) { const d = Math.hypot(xx, yy - .5);   // squared-off black arches over big wheels
+      if (yy < 1 && d > 3.6 && d < 5) P(cx + xx, 11 + yy, BLK); }
+    for (let yy = -4; yy <= 3; yy++) for (let xx = -4; xx <= 4; xx++) { const d = Math.hypot(xx + .0, yy + .5); if (d > 3.9) continue;   // 20" black wheels: thin tyre, big black rim, spokes, a hub cap
+      P(cx + xx, 11 + yy, d > 3.0 ? '#0c0c0e' : d > 2.5 ? '#3a3a40' : (xx === 0 || yy === 0 || Math.abs(xx) === Math.abs(yy + 0)) ? '#46464c' : '#1e1e22'); }
+    P(cx, 11, '#9a9aa0'); P(cx - 2, 8, '#5a5a62'); }
+  return c; })();
+const CAR2 = carSprite(['#5a1a1a', '#8a2a2a', '#c04a4a']), CAR3 = carSprite(['#6a6a70', '#9a9aa2', '#c8c8d0']);
+// people: frames 0-3 walk, 4 stand, 5 wave (arm up), 6 talk (hand up). Unflipped they face right.
+function person(o) { const fr = []; for (let f = 0; f < 7; f++) { const [c, x] = mk(10, 17), R = (X, Y, w, h, col) => { x.fillStyle = col; x.fillRect(X, Y, w, h); };
+  const sw = f < 4 ? [1, 0, -1, 0][f] : 0, b = f < 4 ? [0, 1, 0, 1][f] : 0, arm = o.robe || o.top;
+  if (o.hijab) { R(2, 0 + b, 6, 7, o.hijab); R(3, 0 + b, 4, 1, o.hijab2); R(4, 2 + b, 3, 3, o.skin); R(6, 3 + b, 1, 1, '#2a1a10'); }
+  else if (o.long) { R(3, 0 + b, 4, 2, o.hair2); R(2, 1 + b, 6, 5, o.hair); R(4, 2 + b, 3, 3, o.skin); R(6, 3 + b, 1, 1, '#2a1a10'); R(2, 4 + b, 1, 3, o.hair2); R(7, 4 + b, 1, 3, o.hair2); }
+  else { R(2, 1 + b, 6, 4, o.hair); R(3, 2 + b, 4, 4, o.skin); R(3, 0 + b, 4, 1, o.kufi || o.hair); if (o.kufi) R(2, 1 + b, 6, 1, o.kufi); R(5, 3 + b, 1, 1, '#1a1010');
+    if (o.beard) { R(3, 5 + b, 4, 1, o.beard); R(6, 4 + b, 1, 1, o.beard); R(2, 4 + b, 1, 1, o.beard); } }
+  if (o.robe) { R(2, 6 + b, 6, 10 - b, o.robe); R(1, 13, 8, 3, o.robe); R(2, 6 + b, 1, 9, o.robe2); R(sw > 0 ? 2 : 3, 16, 2, 1, '#111'); R(sw < 0 ? 6 : 5, 16, 2, 1, '#111'); }
+  else { R(2, 6 + b, 6, 6, o.top); R(2, 6 + b, 1, 6, o.top2); R(3, 12 + b, 2, 4 - b, o.legs); R(5, 12 + b, 2, 4 - b, o.legs);
+    if (sw) { R(3 - sw, 15, 2, 2, '#111'); R(5 + sw, 15, 2, 2, '#111'); } else { R(3, 16, 2, 1, '#111'); R(5, 16, 2, 1, '#111'); } }
+  R(1 + Math.max(0, sw), 7 + b, 1, 4, arm); R(1 + Math.max(0, sw), 11 + b, 1, 1, o.skin);                 // back arm
+  if (f === 5) { R(8, 3 + b, 1, 5, arm); R(9, 1 + b, 1, 3, arm); R(9, 0 + b, 1, 1, o.skin); }            // waving
+  else if (f === 6) { R(8, 7 + b, 1, 2, arm); R(9, 5 + b, 1, 3, arm); R(9, 4 + b, 1, 1, o.skin); }        // talking with his hands
+  else { R(8 - Math.max(0, -sw), 7 + b, 1, 4, arm); R(8 - Math.max(0, -sw), 11 + b, 1, 1, o.skin); }
+  fr.push(c); } return fr; }
+const ME = person({ long: 1, hair: '#4a2e1c', hair2: '#3a2416', skin: '#e8c0a0', top: '#16161c', top2: '#26262e', legs: '#2a3248' });          // him: long brown hair, black long sleeves, dark jeans
+const MO = person({ hair: '#141012', beard: '#1c1412', skin: '#c49470', top: '#3e4a2c', top2: '#56643c', legs: '#4a4232' });                   // Mohammad, his friend out front
+const BRO1 = person({ hair: '#141012', kufi: '#f2f0ea', beard: '#2a1c14', skin: '#8a5a3c', robe: '#eceae2', robe2: '#ffffff' });            // a brother in a white thobe + kufi
+const BRO2 = person({ hair: '#2a1e16', beard: '#3a2a1c', skin: '#d6ae8a', top: '#5a5e66', top2: '#72767e', legs: '#24283a' });              // a brother in a grey hoodie
+const SIS = person({ hijab: '#6a3e72', hijab2: '#84528c', skin: '#dcb490', robe: '#221c2e', robe2: '#342a44' });                            // a sister in a plum hijab + abaya
+const PIGEON = [[1, 0, 1, 1, 0, 1], [0, 0, 1, 1, 0, 0]];
+
+// ---- sky by time of day: [tod, top, horizon, grade colour, grade amount]
+const SKY = [[0, '#141038', '#5a3e74', '#3a3a8a', .5], [.1, '#2c3a7a', '#e88a6a', '#ffa080', .25], [.18, '#4a74b8', '#ffc69a', '#ffd0a8', .12], [.3, '#3f86d6', '#bfe2f6', '#ffffff', 0],
+  [.55, '#4a86d0', '#d8e8ee', '#fff0d0', .04], [.66, '#5a74b8', '#ffc884', '#ffc880', .2], [.76, '#3c3a8a', '#ff7a46', '#ff9a6a', .32], [.86, '#1a1a52', '#9a4a7a', '#6a5aa8', .48], [1, '#06081c', '#1a2050', '#2a3478', .62]];
+function skyAt(t) { for (let i = 1; i < SKY.length; i++) if (t <= SKY[i][0]) { const a = SKY[i - 1], b = SKY[i], k = (t - a[0]) / (b[0] - a[0]); return [mix(hex(a[1]), hex(b[1]), k), mix(hex(a[2]), hex(b[2]), k), mix(hex(a[3]), hex(b[3]), k), a[4] + (b[4] - a[4]) * k]; } const z = SKY[SKY.length - 1]; return [hex(z[1]), hex(z[2]), hex(z[3]), z[4]]; }
+const night = t => Math.max(0, Math.min(1, (t - .8) / .14)) + Math.max(0, Math.min(1, (.08 - t) / .08));
+const STARS = Array.from({ length: 260 }, (_, i) => [H1(i), H1(i + 500), H1(i + 900)]);
+const CLOUDS = Array.from({ length: 7 }, (_, i) => ({ x: H1(i + 70) * 500, y: .08 + H1(i + 80) * .3, w: 26 + H1(i + 90) * 40, s: 1 + H1(i + 95) * 2 }));
+
+function drawSky(tod, t) { const [top, hor] = skyAt(tod), gr = g.createLinearGradient(0, 0, 0, G); gr.addColorStop(0, rgb(top)); gr.addColorStop(1, rgb(hor)); g.fillStyle = gr; g.fillRect(0, 0, W, G + 2);
+  // banded dither so the gradient reads as pixel art
+  g.fillStyle = 'rgba(0,0,0,.05)'; for (let y = 0; y < G; y += 6) for (let x = (y / 6) % 2; x < W; x += 4) g.fillRect(x, y, 1, 1);
+  const n = night(tod); if (n > .02) for (const [sx, sy, sb] of STARS) { const a = n * (.35 + .65 * Math.abs(Math.sin(t * (.5 + sb) + sx * 40))); if (sy > .7) continue; g.fillStyle = `rgba(255,248,226,${a.toFixed(2)})`; g.fillRect((sx * W) | 0, (sy * G * .9) | 0, sb > .92 ? 2 : 1, 1); }
+  // the sun: rises left, arcs over, sets right
+  if (tod > .06 && tod < .82) { const k = (tod - .06) / .76, sx = W * (.08 + k * .84), sy = G - Math.sin(k * Math.PI) * G * .78 + 6, r = 6 + (1 - Math.sin(k * Math.PI)) * 2;
+    const hg = g.createRadialGradient(sx, sy, 0, sx, sy, r * 6); const sc = mix([255, 240, 200], [255, 130, 70], 1 - Math.sin(k * Math.PI)); hg.addColorStop(0, `rgba(${sc},.55)`); hg.addColorStop(1, `rgba(${sc},0)`); g.fillStyle = hg; g.fillRect(sx - r * 6, sy - r * 6, r * 12, r * 12);
+    g.fillStyle = rgb(mix([255, 250, 220], [255, 170, 90], 1 - Math.sin(k * Math.PI))); for (let yy = -r; yy <= r; yy++) { const w = Math.floor(Math.sqrt(r * r - yy * yy)); g.fillRect(Math.round(sx - w), Math.round(sy + yy), w * 2 + 1, 1); } }
+  // pixel clouds, lit by the sky
+  for (const c of CLOUDS) { const x = ((c.x + t * c.s) % (W + 120)) - 60, y = c.y * G, lit = mix(mix([255, 255, 255], hor, .35), [255, 255, 255], .3), sh = mix(lit, top, .45);
+    for (let k = 0; k < 5; k++) { const bx = x + k * c.w / 5, br = c.w * (.16 + .1 * Math.sin(k * 1.7 + c.x)); g.fillStyle = rgb(sh); g.fillRect(Math.round(bx - br), Math.round(y - br * .5 + 2), Math.round(br * 2), Math.round(br * .8));
+      g.fillStyle = rgb(lit); g.fillRect(Math.round(bx - br + 1), Math.round(y - br * .5), Math.round(br * 2 - 2), Math.round(br * .5)); } }
+}
+function grade(tod) { const [, , gc, ga] = skyAt(tod); if (ga < .01) return; g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = ga; g.fillStyle = rgb(gc); g.fillRect(0, 0, W, H); g.restore(); }
+
+// a distant Kansas farmstead: a red gambrel barn with a white trim door and a tall silo with a domed cap, hazed by distance
+function farm(X, y0, hz, k) { const f = c => rgb(mix(c, hz, k)), R = (x, y, w, h, c) => { g.fillStyle = f(c); g.fillRect(Math.round(x), Math.round(y), w, h); };
+  R(X, y0 - 8, 14, 8, [150, 44, 34]); R(X, y0 - 8, 14, 1, [175, 60, 46]);
+  R(X + 1, y0 - 10, 12, 2, [110, 40, 34]); R(X + 3, y0 - 12, 8, 2, [110, 40, 34]); R(X + 5, y0 - 13, 4, 1, [110, 40, 34]);   // gambrel roof
+  R(X + 5, y0 - 5, 4, 5, [236, 230, 220]); R(X + 6, y0 - 4, 2, 4, [120, 36, 28]); R(X + 6, y0 - 9, 2, 1, [236, 230, 220]);   // white-trimmed door + loft window
+  R(X + 15, y0 - 17, 5, 17, [196, 196, 190]); R(X + 15, y0 - 17, 1, 17, [220, 220, 214]); R(X + 16, y0 - 19, 3, 2, [160, 164, 168]); R(X + 17, y0 - 20, 1, 1, [160, 164, 168]); }   // silo
+// distant Kansas: flat prairie horizon, a grain elevator, red barns + silos
+function farHorizon(scroll, tod, t, gy) { const y0 = gy;
+  g.fillStyle = rgb(mix([120, 150, 110], skyAt(tod)[1], .45)); g.fillRect(0, y0 - 3, W, 4);
+  const elev = (X) => { g.fillStyle = rgb(mix([150, 150, 150], skyAt(tod)[1], .5)); g.fillRect(X, y0 - 22, 14, 20); g.fillRect(X + 14, y0 - 12, 10, 10); g.fillRect(X + 3, y0 - 28, 6, 6); g.fillStyle = 'rgba(0,0,0,.12)'; for (let k = 0; k < 4; k++) g.fillRect(X + 1 + k * 3, y0 - 21, 1, 19); };
+  for (let i = 0; i < 6; i++) { const base = i * 170 + 40, X = ((base - scroll * .15) % (W + 340) + W + 340) % (W + 340) - 170;
+    if (i % 3 === 0) elev(X);
+    else farm(X + 34, y0 - 1, skyAt(tod)[1], .35); }
+}
+// a field of wheat: rows of stalks that sway with the wind; a gust wave can run through it
+let gust = -1e9;
+function wheat(x0, x1, y0, y1, scroll, t, dense = 1) {   // a field of wheat: soil shadow between rows, stalks of varied height + tone, heavy heads that sway; a gust wave can roll through
+  const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, '#8a6a2a'); gr.addColorStop(1, '#5a4218'); g.fillStyle = gr; g.fillRect(x0, y0 - 2, x1 - x0, y1 - y0 + 2);
+  const span = Math.max(1, y1 - y0); for (let y = y0; y < y1; y += 2) { const row = (y - y0) / span, near = Math.min(1, (y - y0) / 40), hBase = 3 + near * 7;
+    for (let X = x0 + ((y >> 1) % 2); X < x1; X += 2) { const wx = Math.floor(X + scroll * (.4 + near * .6)), r1 = H1(wx * 3.1 + y * 7.7), hgt = Math.round(hBase * (.7 + r1 * .6));
+      const ph = wx * .13 + t * 1.6, wave = Math.max(0, 1 - Math.abs((wx - (t - gust) * 90)) / 30) * 3, lean = Math.round(Math.sin(ph) * (.6 + near) + wave);
+      g.fillStyle = WHEAT[Math.min(2, Math.floor(r1 * 3))]; g.fillRect(X, y - hgt + 2, 1, hgt);
+      g.fillStyle = WHEAT[r1 > .55 ? 4 : 3]; g.fillRect(X + lean, y - hgt, 1, near > .5 ? 3 : 2); if (near > .6 && r1 > .7) { g.fillStyle = WHEAT[4]; g.fillRect(X + lean + (lean >= 0 ? 1 : -1), y - hgt + 1, 1, 1); } } } }
+function sunflower(X, Y, s, t) { g.fillStyle = '#3e6a24'; g.fillRect(X, Y - 10 * s, 1, 10 * s); g.fillRect(X - 2, Y - 6 * s, 2, 1); const fy = Y - 10 * s, sw = Math.round(Math.sin(t * 1.3 + X) * .6);
+  g.fillStyle = '#f6c21c'; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (Math.abs(dx) + Math.abs(dy) < 4) g.fillRect(X + dx * s + sw, fy + dy * s, s, s);   // a round head of petals
+  g.fillStyle = '#5a3412'; g.fillRect(X - s + 1 + sw, fy - s + 1, s * 2 - 1, s * 2 - 1); }
+
+// ================= scenes =================
+const ROAD = { t0: 0, t1: 17 }, MOSQ = { t0: 17, t1: 999 };
+let T0 = 0, playing = false, lastT = 0;
+const ACT = { ppl: [], bub: [], meX: 150, meY: 16, meVis: false, meF: 4, meFace: -1, carX: 220, carY: 18, doors: 0, burst: -1e9, birds: [], fire: [], zoom: 1, focus: [0, -40], drops: [] };
+
+function drawRoad(t, tod) { const scroll = t * 46; drawSky(tod, t); farHorizon(scroll, tod, t, G - 24);
+  // fields: far wheat, a fence, sunflowers, round hay bales, then the road with its dashed centre line
+  g.fillStyle = '#9a7a34'; g.fillRect(0, G - 22, W, 14); wheat(0, W, G - 20, G - 8, scroll * .3, t);
+  for (let i = 0; i < 9; i++) { const X = ((i * 61 - scroll * .62) % (W + 80) + W + 80) % (W + 80) - 40; g.fillStyle = '#8a6a2a'; for (let k = 0; k < 3; k++) { g.fillRect(X - 3, G - 10 + k, 7, 1); } g.fillStyle = '#c69a44'; g.fillRect(X - 3, G - 11, 7, 2); g.fillStyle = '#6a4e1e'; g.fillRect(X - 1, G - 10, 3, 1); }
+  g.fillStyle = '#5a4a32'; g.fillRect(0, G - 8, W, 1); for (let i = 0; i < W / 9 + 2; i++) { const X = ((i * 9 - scroll * .8) % (W + 18) + W + 18) % (W + 18) - 9; g.fillRect(X, G - 11, 1, 4); }
+  g.fillStyle = '#4a4a50'; g.fillRect(0, G - 6, W, 12); g.fillStyle = '#5c5c62'; g.fillRect(0, G - 6, W, 1); g.fillStyle = '#e8c23a'; for (let i = 0; i < W / 14 + 2; i++) { const X = ((i * 14 - scroll) % (W + 28) + W + 28) % (W + 28) - 14; g.fillRect(X, G, 7, 1); }
+  // road signs pass by: WICHITA 5, then 34TH ST N >
+  const sign = (at, lines, col) => { const X = W + 30 - (scroll - at * 46); if (X < -50 || X > W + 50) return; const w = Math.max(...lines.map(txtW)) + 6, h = lines.length * 6 + 3; g.fillStyle = '#6a6a6a'; g.fillRect(X + (w >> 1), G - 8 - 14, 1, 14);
+    g.fillStyle = col; g.fillRect(X, G - 22 - h, w, h); g.fillStyle = '#ffffff'; g.fillRect(X, G - 22 - h, w, 1); g.fillRect(X, G - 23, w, 1); lines.forEach((s, i) => txt(g, s, X + 3, G - 22 - h + 2 + i * 6, '#ffffff')); };
+  sign(5.5, ['WICHITA', '5'], '#1f6a3a'); sign(11.8, ['34TH ST N', 'ISW >'], '#1f6a3a');
+  // the foreground: tall wheat + sunflowers on the near verge
+  g.fillStyle = '#7a5e26'; g.fillRect(0, G + 6, W, H - G - 6); wheat(0, W, G + 8, H, scroll * 1.2, t);
+  for (let i = 0; i < 7; i++) { const X = ((i * 53 - scroll * 1.25) % (W + 60) + W + 60) % (W + 60) - 30; sunflower(Math.round(X), G + 18 + (i % 3) * 6, i % 2 ? 2 : 1, t); }
+  // my car, gently bouncing, a little dust behind
+  const bx = Math.round(W * .38), by = G - 10 + (Math.sin(t * 9) > .85 ? -1 : 0); g.drawImage(CAR, bx, by); if (Math.random() < .5) { g.fillStyle = 'rgba(200,180,140,.5)'; g.fillRect(bx - 2 - Math.random() * 8, by + 12 + Math.random() * 2, 2, 1); }
+  grade(tod); if (night(tod) > .1) { g.fillStyle = 'rgba(255,230,160,.6)'; g.fillRect(bx + 30, by + 6, 6, 1); }
+}
+
+function drawMosque(t, tod) { drawSky(tod, t);
+  const z = ACT.zoom, fx = ACT.focus[0], fy = ACT.focus[1], cx = W / 2, gy = G - 10;
+  g.save(); g.translate(cx, gy + fy); g.scale(z, z); g.translate(-fx, -fy);   // zoom around the focus (at z = 1 the ground sits on the ground line)
+  const Wd = W / z, L = fx - Wd / 2 - 10, Rr = fx + Wd / 2 + 10;
+  // far Kansas behind the mosque
+  g.save(); g.translate(L, 0); farHorizonLocal(tod, t, Rr - L); g.restore();
+  // a stubble field + a line of far trees + the lawn
+  g.fillStyle = '#8a7a3e'; g.fillRect(L, -6, Rr - L, 6); g.fillStyle = '#6a8a3c'; for (let X = Math.floor(L); X < Rr; X += 3) { const h = 2 + Math.round(H1(X) * 3); g.fillRect(X, -6 - h, 3, h); }
+  // trees behind the hall
+  for (const [X, k, s] of [[112, 0, 1], [-150, 1, 1], [128, 3, .9], [-170, 4, 1.1]]) { const tr = TREES[k]; g.drawImage(tr.c, X - tr.ax, 1 - tr.ay); }
+  // the mosque
+  g.drawImage(MOS.c, -MOS.ox, -MOS.oy);
+  // doors opening (light spills out)
+  if (ACT.doors > 0) { g.fillStyle = `rgba(255,230,170,${ACT.doors * .9})`; g.fillRect(-102 + 9 - 9 * ACT.doors, -20, 18 * ACT.doors, 20); }
+  // ground: lawn, sidewalk, the flagstone plaza, the parking lot (striped), light poles
+  g.fillStyle = '#5c8034'; g.fillRect(L, 0, Rr - L, 40); g.fillStyle = '#76983e'; for (let X = Math.floor(L); X < Rr; X += 2) if (H1(X * 3) > .5) g.fillRect(X, 0, 1, 1);
+  g.fillStyle = '#b8b2a4'; g.fillRect(-130, 0, 250, 4); g.fillStyle = '#cfc9bb'; g.fillRect(-130, 0, 250, 1);
+  { const pcx = -62, pcy = 13, rx = 36, ry = 8; for (let yy = -ry; yy <= ry; yy++) { const w = Math.floor(rx * Math.sqrt(1 - (yy / ry) ** 2)); for (let X = -w; X <= w; X++) { const k = H1(Math.floor((X + 40) / 5) * 31 + Math.floor((yy + 9) / 3) * 7); g.fillStyle = ['#a89880', '#bba98e', '#9a8a72', '#c6b69a'][Math.floor(k * 4)]; g.fillRect(pcx + X, pcy + yy, 1, 1); } }
+    g.fillStyle = '#7a6a56'; for (let X = -rx; X <= rx; X += 5) g.fillRect(pcx + X, pcy - 1, 1, 3); }
+  g.fillStyle = '#3c3c42'; g.fillRect(20, 6, Rr - 20, 28); g.fillStyle = '#e6e6e6'; for (let X = 30; X < Rr; X += 16) g.fillRect(X, 8, 1, 9);
+  g.drawImage(CAR2, 52, 9); g.drawImage(CAR3, 116, 9);
+  for (const X of [36, 100, 164, -136]) { g.fillStyle = '#3a3a3a'; g.fillRect(X, -26, 1, 30); g.fillRect(X - 3, -27, 4, 1); g.fillStyle = '#d8d8d0'; g.fillRect(X - 4, -26, 3, 1); }
+  // the fountain + its animated water
+  g.drawImage(FOUNT, -82, -16); fountainWater(t);
+  // trees in front
+  for (const [X, k] of [[-14, 1], [190, 0], [-196, 3]]) { const tr = TREES[k]; g.drawImage(tr.c, X - tr.ax, 22 - tr.ay); }
+  // my car pulling in + me walking
+  g.save(); g.translate(Math.round(ACT.carX) + CAR.width, Math.round(ACT.carY - 6)); g.scale(-1, 1); g.drawImage(CAR, 0, 0); g.restore();
+  for (const q of [...ACT.ppl].sort((a, b) => a.y - b.y)) { const fr = q.who[q.f]; g.save(); g.translate(Math.round(q.x) - 5, Math.round(q.y) - 17); if (q.face < 0) { g.scale(-1, 1); g.drawImage(fr, -10, 0); } else g.drawImage(fr, 0, 0); g.restore(); }
+  // a strip of Kansas wheat + sunflowers in the very front
+  g.fillStyle = '#7a5e26'; g.fillRect(L, 30, Rr - L, 30); g.restore();
+  wheat(0, W, G + 14, H, 0, t); { const n = Math.round(W * (H - G) / 900); for (let i = 0; i < n; i++) { const yy = G + 22 + H1(i + 401) * (H - G - 26); sunflower(Math.round(H1(i + 433) * W), Math.round(yy), yy > G + 60 ? 2 : 1, t); } }
+  grade(tod);
+  // --- after the grade: what glows (windows at night, lamps, the burst of light, fireflies, the crescent moon)
+  const n = Math.max(night(tod), tod > .66 ? (tod - .66) * 2.2 : 0);
+  g.save(); g.translate(cx, gy + fy); g.scale(z, z); g.translate(-fx, -fy);
+  for (const b of ACT.bub) bubble(b, t);
+  if (n > .05) { g.globalAlpha = Math.min(1, n); g.drawImage(MOS.e, -MOS.ox, -MOS.oy); g.globalAlpha = 1;
+    for (const X of [36, 100, 164, -136]) { const lg = g.createRadialGradient(X - 3, -26, 0, X - 3, -26, 26); lg.addColorStop(0, `rgba(255,220,150,${(.5 * n).toFixed(2)})`); lg.addColorStop(1, 'rgba(255,220,150,0)'); g.fillStyle = lg; g.fillRect(X - 30, -52, 54, 60); }
+    const dg = g.createRadialGradient(35, -100, 0, 35, -100, 46); dg.addColorStop(0, `rgba(160,255,230,${(.22 * n).toFixed(2)})`); dg.addColorStop(1, 'rgba(160,255,230,0)'); g.fillStyle = dg; g.fillRect(-15, -150, 100, 100); }
+  if (ACT.doors > 0) { const lg = g.createRadialGradient(-93, -8, 0, -93, -8, 40); lg.addColorStop(0, `rgba(255,230,170,${(.55 * ACT.doors).toFixed(2)})`); lg.addColorStop(1, 'rgba(255,230,170,0)'); g.fillStyle = lg; g.fillRect(-140, -50, 100, 70); }
+  // the burst: rays from the dome, a ring of light, a golden wash
+  const bk = t - ACT.burst; if (bk > 0 && bk < 9) { const a = Math.min(1, bk / .4) * Math.max(0, 1 - (bk - 3) / 6);
+    g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 16; i++) { const an = -Math.PI / 2 + (i - 7.5) * .2 + Math.sin(t * .6 + i) * .03, L2 = 140 + 30 * Math.sin(i * 1.7);
+      g.strokeStyle = `rgba(255,224,150,${(a * .28).toFixed(2)})`; g.lineWidth = 2 + (i % 3); g.beginPath(); g.moveTo(35, -110); g.lineTo(35 + Math.cos(an) * L2, -110 + Math.sin(an) * L2); g.stroke(); }
+    const rr = bk * 70; g.strokeStyle = `rgba(255,236,180,${(Math.max(0, 1 - bk / 2.4) * .8).toFixed(2)})`; g.lineWidth = 2; g.beginPath(); g.ellipse(35, -110, rr, rr * .7, 0, 0, 6.283); g.stroke();
+    const hg = g.createRadialGradient(35, -110, 0, 35, -110, 120); hg.addColorStop(0, `rgba(255,236,170,${(a * .55).toFixed(2)})`); hg.addColorStop(1, 'rgba(255,236,170,0)'); g.fillStyle = hg; g.fillRect(-90, -230, 250, 240); g.globalCompositeOperation = 'source-over'; }
+  // birds lifting off the roof + trees
+  for (const b of ACT.birds) { if (b.t < 0) continue; const fr = PIGEON[(Math.floor(t * 9 + b.p * 5)) % 2]; g.fillStyle = b.dark ? '#2a2a34' : '#e8e6e0'; for (let i = 0; i < 6; i++) if (fr[i]) g.fillRect(Math.round(b.x) + i - 3, Math.round(b.y) - (i === 2 || i === 3 ? 0 : fr === PIGEON[0] ? 1 : 0), 1, 1); }
+  // fireflies over the lawn at dusk
+  if (n > .2) for (const f of ACT.fire) { const fl = Math.max(0, Math.sin(t * f.s + f.p)); if (fl < .2) continue; const X = f.x + Math.sin(t * .4 + f.p) * 8, Y = f.y + Math.sin(t * .7 + f.p * 2) * 4; g.fillStyle = `rgba(230,255,140,${(fl * n).toFixed(2)})`; g.fillRect(Math.round(X), Math.round(Y), 1, 1); const fg = g.createRadialGradient(X, Y, 0, X, Y, 5); fg.addColorStop(0, `rgba(230,255,140,${(fl * n * .35).toFixed(2)})`); fg.addColorStop(1, 'rgba(230,255,140,0)'); g.fillStyle = fg; g.fillRect(X - 5, Y - 5, 10, 10); }
+  g.restore();
+  // the crescent moon rising over the dome at night
+  if (night(tod) > .1) { const k = night(tod), mx = W * .84, my = G * .36 + (1 - k) * 30, r = 7; g.fillStyle = `rgba(255,240,190,${k.toFixed(2)})`; for (let yy = -r; yy <= r; yy++) for (let xx = -r; xx <= r; xx++) if (xx * xx + yy * yy <= r * r && (xx - 3.6) ** 2 + (yy + 1.4) ** 2 > 32) g.fillRect(Math.round(mx + xx), Math.round(my + yy), 1, 1);
+    const mg = g.createRadialGradient(mx, my, 0, mx, my, 30); mg.addColorStop(0, `rgba(255,230,170,${(.2 * k).toFixed(2)})`); mg.addColorStop(1, 'rgba(255,230,170,0)'); g.fillStyle = mg; g.fillRect(mx - 30, my - 30, 60, 60); }
+}
+// speech bubbles: words, or fast-talk scribbles that change every few frames
+function bubble(b, t) { const words = b.s !== '~', w = words ? txtW(b.s) + 5 : 14, h = 9, X = Math.round(b.x - w / 2), Y = Math.round(b.y - 22 - h);
+  g.fillStyle = '#2a2030'; g.fillRect(X - 1, Y, w + 2, h); g.fillRect(X, Y - 1, w, h + 2); g.fillStyle = '#fffaf0'; g.fillRect(X, Y, w, h);
+  const tx = Math.round(b.x) + (b.side || 0) * 2; g.fillStyle = '#2a2030'; g.fillRect(tx - 1, Y + h, 3, 1); g.fillRect(tx, Y + h + 1, 1, 2); g.fillStyle = '#fffaf0'; g.fillRect(tx, Y + h, 1, 1);
+  if (words) txt(g, b.s, X + 3, Y + 2, '#2a2030');
+  else { const k = Math.floor(t * 9) + (b.seed || 0); g.fillStyle = '#2a2030'; for (let r = 0; r < 2; r++) { let cx = X + 2; while (cx < X + w - 2) { const l = 1 + Math.floor(H1(k * 13 + r * 7 + cx) * 4); g.fillRect(cx, Y + 2 + r * 3, Math.min(l, X + w - 2 - cx), 1); cx += l + 1; } } } }
+function farHorizonLocal(tod, t, span) { const hz = skyAt(tod)[1]; g.fillStyle = rgb(mix([110, 140, 100], hz, .5)); g.fillRect(0, -12, span, 8);
+  const tur = (X) => farm(X, -9, hz, .4);
+  for (let X = 20; X < span; X += 88) tur(X + (X % 3) * 7);
+  const ev = 30; g.fillStyle = rgb(mix([170, 166, 160], hz, .5)); g.fillRect(ev, -34, 14, 24); g.fillRect(ev + 14, -22, 8, 12); g.fillRect(ev + 4, -40, 6, 6); }
+function fountainWater(t) { const d = ACT.drops; if (d.length < 40) for (let k = 0; k < 2; k++) d.push({ x: -62 + (Math.random() - .5) * 2, y: -16, vx: (Math.random() - .5) * 18, vy: -14 - Math.random() * 8, l: 0 });
+  g.fillStyle = 'rgba(200,232,255,.85)'; for (let i = d.length - 1; i >= 0; i--) { const p = d[i]; p.vy += 60 / 60; p.x += p.vx / 60; p.y += p.vy / 60; if (p.y > -4) { d.splice(i, 1); continue; } g.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); }
+  g.fillStyle = 'rgba(220,240,255,.7)'; for (const [X, Y] of [[-73, -9], [-51, -9], [-67, -2 + Math.sin(t * 6) * .5], [-57, -2]]) g.fillRect(X, Y + (Math.sin(t * 8 + X) > 0 ? 1 : 0), 1, 2); }
+
+// ================= the story (times in seconds) =================
+const LINES = [
+  [1.0, 'kick', 'Wichita, Kansas'], [2.6, 'say', 'October 19, 2026'], [6.0, 'say', 'I drove to the mosque that morning,'], [10.4, 'say', 'the big one on 34th Street.'], [15.2, 'clear'],
+  [18.0, 'kick', 'The Islamic Society of Wichita'], [22.6, 'say', 'I had wanted this for ten years.'], [27.4, 'clear'],
+  [30.0, 'say', 'Out front, I ran into a brother, Mohammad.'], [33.4, 'say', 'He helped me for an hour.'], [36.8, 'clear'],
+  [37.8, 'say', 'Then I finally walked through the door.'], [42.4, 'clear'],
+  [44.8, 'say', 'Inside, in front of three witnesses,'], [48.0, 'say', 'I said it out loud.'], [51.2, 'clear'],
+  [57.0, 'say', 'I gave myself a new name.'], [60.2, 'big', 'Abdurrahman'], [61.6, 'say', 'servant of the Most Merciful'], [66.2, 'clear'],
+  [68.0, 'say', 'I walked back out into the Kansas evening.'], [74.4, 'say', 'Two brothers and a sister wished me farewell.'], [78.8, 'clear'],
+  [79.8, 'say', 'Same sky. Same wheat. A different man.'], [84.4, 'clear'], [85.2, 'big', 'A Muslim.'], [89.2, 'say', 'Alhamdulillah.'], [93.6, 'clear'], [94.6, 'end']];
+const HOLD = 54.5;   // the story clock stops here while his real video + certificate play
+const say = document.getElementById('say'); let li = 0;
+let seenAll = false; try { seenAll = localStorage.getItem('yomna-wichita') === '1'; } catch (e) { }
+function jumpTo(T) { T0 = performance.now() - T * 1000; li = LINES.findIndex(l => l[0] > T); if (li < 0) li = LINES.length; say.innerHTML = ''; }
+function lines(t) { while (li < LINES.length && t >= LINES[li][0]) { const [, k, s] = LINES[li++];
+  if (k === 'clear') { [...say.children].forEach(c => c.classList.remove('on')); setTimeout(() => { [...say.children].forEach(c => { if (!c.classList.contains('on')) c.remove(); }); }, 1700); }
+  else if (k === 'end') { document.getElementById('end').classList.add('on'); document.body.classList.remove('playing'); seenAll = true; try { localStorage.setItem('yomna-wichita', '1'); } catch (e) { } }
+  else { const d = document.createElement('div'); d.className = 'ln ' + k; d.textContent = s; say.appendChild(d); requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('on'))); } } }
+const lerp = (a, b, k) => a + (b - a) * Math.max(0, Math.min(1, k)), ease = k => { k = Math.max(0, Math.min(1, k)); return k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; };
+const DOORS = [[40.2, 43.6], [66.4, 70.4], [79.4, 82.8]];
+function walk(path, k) { k = Math.max(0, Math.min(1, k)); const L = [0]; for (let i = 1; i < path.length; i++) L.push(L[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
+  const d = k * L[L.length - 1]; let i = 1; while (i < path.length - 1 && L[i] < d) i++; const kk = (d - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]);
+  return { x: lerp(path[i - 1][0], path[i][0], kk), y: lerp(path[i - 1][1], path[i][1], kk), face: path[i][0] < path[i - 1][0] ? -1 : 1 }; }
+const MEET = [-36, 16], MOSPOT = [-50, 16], GROUP = [[BRO1, -117, 5], [SIS, -105, 8], [BRO2, -80, 6]];
+function tick(t) {   // positions + time of day from the story clock
+  let tod;
+  if (t < ROAD.t1) tod = lerp(.04, .24, t / 16);
+  else if (t < 44) tod = lerp(.3, .37, (t - 29.2) / 8);   /* the sun moves on: he helped me for an hour */ else if (t < 55) tod = lerp(.37, .5, (t - 44) / 11); else if (t < 66) tod = lerp(.5, .66, (t - 55) / 11); else if (t < 90) tod = lerp(.66, .95, (t - 66) / 24); else tod = lerp(.95, 1, (t - 90) / 4);
+  ACT.carX = t < 17 ? 240 : lerp(240, 84, ease((t - 17.5) / 4.5)); ACT.carY = 18;
+  ACT.doors = 0; for (const [a, b] of DOORS) if (t > a && t < b) ACT.doors = Math.max(ACT.doors, Math.min(1, (t - a) / .7) * Math.min(1, (b - t) / .8));
+  const ppl = ACT.ppl = [], bub = ACT.bub = [], step = r => Math.floor(t * r) % 4, add = (who, p, f) => ppl.push({ who, x: p.x, y: p.y, face: p.face, f });
+  // me: out of the car, across the lot to Mohammad, talk, then on to the door ... and back out in the evening
+  let me = null;
+  if (t > 23 && t < 29.2) { const k = (t - 23.4) / 5.8; me = walk([[96, 18], [70, 18], [20, 14], MEET], k); me.f = k > 0 ? step(7) : 4; }
+  else if (t >= 29.2 && t < 37.2) me = { x: MEET[0], y: MEET[1], face: -1, f: 4 };
+  else if (t >= 37.2 && t < 41.2) { me = walk([MEET, [-40, 3], [-70, 1], [-93, 0]], (t - 37.2) / 3.8); me.f = step(7); }
+  else if (t > 67.4) { const k = (t - 67.6) / 5; me = walk([[-93, 0], [-70, 6], [-36, 18]], k); me.f = k <= 0 ? 4 : k < 1 ? step(6) : 4; if (k >= 1) { me.face = -1; if (t > 72.8 && t < 79.6) me.f = Math.floor(t * 3) % 2 ? 5 : 6; } }
+  // Mohammad: waiting by the fountain, a wave as I come over, a fast happy talk, then he heads in behind me
+  let mo = null;
+  if (t >= 17 && t < 37.6) { mo = { x: MOSPOT[0], y: MOSPOT[1], face: 1, f: t > 27.4 && t < 29.2 ? (Math.floor(t * 3) % 2 ? 5 : 6) : 4 }; }
+  else if (t >= 37.6 && t < 42.2) { mo = walk([MOSPOT, [-46, 4], [-93, 0]], (t - 37.8) / 4.2); mo.f = t < 37.8 ? 4 : step(7); if (t > 42) mo = null; }
+  if (t >= 29.2 && t < 37.2) { const r = t - 29.2, talk = () => Math.floor(t * 6) % 2 ? 6 : 4;
+    if (r > .2 && r < 1.6) { bub.push({ x: me.x, y: me.y, s: '~', seed: 11 }); me.f = 5; }
+    if (r > 1.0 && r < 2.6) { bub.push({ x: mo.x, y: mo.y, s: '~', seed: 5 }); mo.f = 6; }
+    if (r >= 2.6 && r < 7.6) { const k = Math.floor((r - 2.6) / 1.25), ph = (r - 2.6) % 1.25;   // he took his time with me: an hour of patient talk, mostly him explaining
+      if (ph < 1.05) { if (k % 3 === 2) { bub.push({ x: me.x + 4, y: me.y, s: '~', seed: 7 + k }); me.f = talk(); } else { bub.push({ x: mo.x - 4, y: mo.y, s: '~', seed: 3 + k }); mo.f = talk(); } } } }
+  if (me) add(ME, me, me.f); if (mo) add(MO, mo, mo.f);
+  // the farewell: two brothers and a sister walk me out, wave me off, then head back inside
+  GROUP.forEach(([who, tx, ty], i) => { const t0 = 67 + i * .45, back = 79.6 + i * .35; if (t < t0) return; let p;
+    if (t < back) { const k = (t - t0) / 2; p = walk([[-93, 0], [tx, ty]], k); p.f = k < 1 ? step(6) : 4; if (k >= 1) { p.face = 1; if (t > 69.8) p.f = Math.floor(t * 3 + i * .7) % 2 ? 5 : 6; } }
+    else { const k = (t - back) / 2.2; if (k >= 1) return; p = walk([[tx, ty], [-93, 0]], k); p.f = step(6); }
+    add(who, p, p.f); });
+  if (t > 70 && t < 73.6) { const say2 = [[0, 70.0, 71.8, 13], [1, 70.9, 72.7, 17], [2, 71.8, 73.6, 19]]; for (const [i, a, b, w] of say2) if (t > a && t < b) bub.push({ x: GROUP[i][1], y: GROUP[i][2], s: '~', seed: w }); }
+  if (t > 73.4 && t < 75.4 && me) bub.push({ x: me.x, y: me.y, s: '~', seed: 23 });
+  ACT.meVis = !!me; if (me) { ACT.meX = me.x; ACT.meY = me.y; }
+  // the camera: wide for the arrival, close on the dome for the moment + the name, wide again for the evening
+  const zIn = t > 44 && t < 67 ? ease((t - 44) / 3) * (1 - ease((t - 64) / 3)) : 0, narrow = W < 300;
+  ACT.zoom = 1 + zIn * (narrow ? .35 : .22);
+  const followX = !narrow ? -10 : t < 23 ? 60 : t >= 66.5 ? -76 : t >= 29.2 && t < 37.2 ? -43 : me ? me.x : -40;
+  ACT.focus = [lerp(followX, 35, zIn), lerp(0, -18, zIn)];
+  if (t > 52 && t < 56 && ACT.burst < 0) ACT.burst = t;   // the lead-up: light pours out of the dome ...
+  if (t > HOLD + .1 && !ACT.birds.length) { gust = t; ACT.birds = Array.from({ length: 16 }, (_, i) => ({ x: -20 + H1(i) * 110, y: -64 + H1(i + 3) * 20, vx: 20 + H1(i + 6) * 30, vy: -18 - H1(i + 9) * 16, t: -H1(i + 12) * 1.2, p: H1(i + 15), dark: i % 3 === 0 })); }   // ... and after, the birds lift off
+  return tod; }
+function birds(dt) { for (const b of ACT.birds) { b.t += dt; if (b.t < 0) continue; b.x += b.vx * dt; b.y += b.vy * dt; b.vy += Math.sin(b.t * 3 + b.p * 9) * 6 * dt; } }
+let held = false, leadDone = false;
+function frame(now) { const dt = Math.min(.05, (now - lastT) / 1000); lastT = now; if (playing && held) T0 = now - HOLD * 1000; let t = playing ? (now - T0) / 1000 : 0; if (!playing) t = 0;
+  if (playing && !held && !leadDone && t >= HOLD) { held = true; t = HOLD; T0 = now - HOLD * 1000; openFilm(); }
+  flash.style.opacity = !playing ? 0 : t < 53 ? 0 : t < HOLD ? ((t - 53) / (HOLD - 53)).toFixed(3) : held ? 1 : Math.max(0, 1 - (t - HOLD) / 2.2).toFixed(3);
+  const tod = playing ? tick(t) : .2; if (playing) { lines(t); birds(dt); say.classList.toggle('low', t > 43.5 && t < 67); }
+  const toEnd = leadDone; skipBtn.classList.toggle('on', playing && seenAll && !held && (toEnd ? t > HOLD && t < 92.5 : t > .5 && t < 49)); if (skipBtn.dataset.m !== String(toEnd)) { skipBtn.dataset.m = String(toEnd); skipBtn.innerHTML = toEnd ? 'Skip to the end &#9654;&#9654;' : 'Skip to the video &#9654;'; }
+  if (!playing) drawMosque(now / 1000, .64); else if (t < ROAD.t1) drawRoad(t, tod); else drawMosque(t, tod);
+  // fades between the road + the mosque
+  const veil = document.getElementById('veil'); veil.classList.toggle('on', playing && ((t > 15.8 && t < 17.3)));
+  requestAnimationFrame(frame); }
+// THE FILM: after the lead-up of light, his real Shahada video in a golden arch, then his certificate; then the story carries on
+const film = document.getElementById('film'), fv = document.getElementById('fv'), flash = document.getElementById('flash'); let certT = 0;
+function openFilm() { film.classList.remove('cert'); film.classList.add('on'); try { fv.currentTime = 0; } catch (e) { } fv.muted = false;
+  setTimeout(() => { if (!held) return; const p = fv.play(); if (p && p.catch) p.catch(() => document.getElementById('fplay').classList.add('on')); }, 1600); }
+function showCert() { if (!held) return; fend.hidden = !seenAll; film.classList.add('cert'); clearTimeout(certT); certT = setTimeout(() => closeFilm(), 14000); }
+function closeFilm(quiet) { clearTimeout(certT); fv.pause(); film.classList.remove('on'); setTimeout(() => { if (!film.classList.contains('on')) film.classList.remove('cert'); }, 1500); document.getElementById('fplay').classList.remove('on'); if (!quiet && held) { held = false; leadDone = true; } else held = false; }
+fv.onended = showCert; fv.onerror = () => setTimeout(showCert, 1500);
+document.getElementById('fplay').onclick = () => { document.getElementById('fplay').classList.remove('on'); fv.muted = false; fv.play().catch(() => { }); };
+document.getElementById('fgo').onclick = () => closeFilm();
+ACT.fire = Array.from({ length: 30 }, (_, i) => ({ x: -180 + H1(i + 200) * 380, y: -10 + H1(i + 230) * 30, s: 1 + H1(i + 260) * 2, p: H1(i + 290) * 6 }));
+function start() { closeFilm(true); leadDone = false; document.body.classList.add('started'); T0 = performance.now(); playing = true; li = 0; say.innerHTML = ''; ACT.burst = -1e9; gust = -1e9; ACT.birds = []; document.getElementById('end').classList.remove('on'); document.body.classList.add('playing'); }
+document.getElementById('go').onclick = () => { const el = document.documentElement, f = el.requestFullscreen || el.webkitRequestFullscreen; try { const p = f && f.call(el); if (p && p.catch) p.catch(() => { }); } catch (e) { } document.getElementById('start').classList.add('gone'); try { fv.muted = true; const p = fv.play(); if (p && p.then) p.then(() => { if (!held) { fv.pause(); fv.currentTime = 0; } fv.muted = false; }).catch(() => { fv.muted = false; }); } catch (e) { } start(); };
+document.getElementById('again').onclick = start;
+const skipBtn = document.getElementById('skip'); skipBtn.onclick = () => { skipBtn.classList.remove('on'); if (leadDone) jumpTo(93.8); else jumpTo(50.6); };
+const fend = document.getElementById('fend'); fend.onclick = () => { closeFilm(); jumpTo(93.8); };   // after the video, once she has seen it all before: straight to the end card
+if (location.hash.startsWith('#t=')) { document.getElementById('start').classList.add('gone'); start(); T0 -= +location.hash.slice(3) * 1000; leadDone = +location.hash.slice(3) > HOLD; li = LINES.findIndex(l => l[0] > (performance.now() - T0) / 1000); if (li < 0) li = LINES.length; }
+lastT = performance.now(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

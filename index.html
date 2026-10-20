@@ -1014,6 +1014,29 @@
   .sh-call small{display:block;font-family:"Fredoka",sans-serif;font-weight:600;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#f0dcff;margin-top:3px}
   .sh-call::after{content:"";position:absolute;left:30px;bottom:-11px;border:11px solid transparent;border-bottom:0;border-top-color:#2a0b4c;filter:drop-shadow(0 2px 0 #F2C46D)}
   .sh-item.beacon .sh-call{display:block}
+  .ks-item{z-index:55;bottom:calc(406px + env(safe-area-inset-bottom,0px))}   /* Wichita, Kansas: his Shahada day in pixel art (© 2026 Mathew) */
+  .ks-item .cs-item-btn{background:radial-gradient(circle at 40% 35%,#3f8a80,#14303a)}
+  .ks-item .cs-item-tag{background:linear-gradient(90deg,rgba(20,48,58,.95),rgba(63,138,128,.92))}
+  .ks-item .cs-item-tag b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:1rem}
+  /* the dock (© 2026 Mathew): every gift in one tidy column on the left, same size, same spacing, newest on top */
+  #dock{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:55;display:flex;flex-direction:column-reverse;gap:9px;padding:10px 10px 12px;border-radius:24px;
+    background:linear-gradient(180deg,rgba(26,22,80,.72),rgba(14,11,44,.78));box-shadow:0 0 0 1.5px rgba(242,196,109,.6),0 0 0 4px rgba(107,79,28,.45),0 14px 34px rgba(0,0,0,.35)}
+  #dock .cs-item{position:relative;left:auto;bottom:auto !important;z-index:auto;display:flex;align-items:center;gap:8px;text-decoration:none}
+  #dock .cs-item[hidden]{display:none}
+  #dock .cs-item-btn,#dock .sh-item.beacon .cs-item-btn{width:52px;height:52px;margin:0;flex:none}
+  #dock .cs-item-btn span{font-size:1.5rem}
+  #dock .cs-item-tag{position:static;transform:none;width:196px;min-height:44px;align-content:center;padding:6px 12px;border-radius:14px;animation:none}
+  #dock .sh-item.beacon .cs-item-tag{left:auto}
+  #dock .cs-item-tag b{font-size:.9rem;overflow:hidden;text-overflow:ellipsis}
+  #dock .sh-item .cs-item-tag b{font-size:1.02rem}
+  #dock .ks-item .cs-item-tag b{font-size:.95rem}
+  #dock .cs-item-tag small{font-size:.58rem;letter-spacing:.08em;white-space:nowrap}
+  #dock .cs-item-card,#dock .sh-call{z-index:5}
+  #dock .cs-item-card{bottom:64px}
+  #dock .sh-call{bottom:68px}
+  .dock-h{text-align:center;font-family:"Fredoka",sans-serif;font-weight:600;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:#FFE29A;opacity:.85;padding:0 0 1px}
+  @media (max-width:640px){#dock{left:8px;padding:8px 7px 9px;gap:7px;border-radius:20px}#dock .cs-item-btn,#dock .sh-item.beacon .cs-item-btn{width:44px;height:44px}#dock .cs-item-btn span{font-size:1.25rem}
+    #dock .cs-item-tag{display:none}.dock-h{font-size:.5rem;letter-spacing:.1em}#dock .sh-call{left:0}}   /* phone: just the icons, so the page stays visible */
   @keyframes shbeat{50%{transform:scale(1.08)}}
   @keyframes shring{0%{transform:scale(1);opacity:1}100%{transform:scale(1.9);opacity:0}}
   @keyframes shbob{50%{transform:translateY(-6px)}}
@@ -1061,6 +1084,7 @@
   </div>
   <button class="cs-skip" type="button">skip &rsaquo;</button>
 </div>
+<nav id="dock" aria-label="Your gifts">
 <div class="cs-item" id="cs-item" hidden>
   <div class="cs-item-card" hidden>
     <b>Letter from Mathew</b><small>Legendary item</small>
@@ -1089,6 +1113,15 @@
   <span class="sh-call"><b>✦ Mathew made something for you</b><small>tap here · watch it all the way through</small></span>
 </a>
 <script>(function(){var it=document.getElementById('sh-item');try{if(localStorage.getItem('yomna-shahada')==='1')it.classList.add('seen');else it.classList.add('pop','beacon');}catch(e){}it.addEventListener('click',function(){try{localStorage.setItem('yomna-shahada','1');}catch(e){}});})();</script>
+<a class="cs-item sh-item ks-item" id="ks-item" href="wichita/">
+  <span class="cs-item-btn" aria-label="Wichita, Kansas"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 31V22h22v9z" fill="#E4D6B2"/><path d="M13 22c0-5 3-8 7-9 4 1 7 4 7 9z" fill="#62A497"/><rect x="19.5" y="8" width="1" height="5" fill="#FFD75E"/><path d="M5 33h30" stroke="#F2C46D" stroke-width="2"/></svg></span>
+  <span class="cs-item-tag"><b><span class="new">NEW</span>Wichita, Kansas</b><small>the day I took my Shahada</small></span>
+  <span class="sh-call"><b>✦ My day, in pixels</b><small>October 19, 2026 · watch it to the end</small></span>
+</a>
+<script>(function(){var it=document.getElementById('ks-item');try{if(localStorage.getItem('yomna-wichita-open')==='1')it.classList.add('seen');else{it.classList.add('pop','beacon');}}catch(e){}it.addEventListener('click',function(){try{localStorage.setItem('yomna-wichita-open','1');}catch(e){}});})();</script>
+<div class="dock-h">✦ for you ✦</div>
+</nav>
+<script>(function(){var b=[].slice.call(document.querySelectorAll('#dock .beacon'));b.slice(0,-1).forEach(function(e){e.classList.remove('beacon');});})();   // only the newest gift calls out; the others just glow NEW</script>
 <canvas id="stars"></canvas>
 <div class="wrap">
 
