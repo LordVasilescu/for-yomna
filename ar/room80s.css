@@ -1,0 +1,126 @@
+/* © 2026 Mathew. The 80s bedroom. Slow motion only. */
+
+/* the room: wood panelling down the sides, shag carpet under the rack */
+#arabic{background:
+  linear-gradient(90deg,rgba(0,0,0,.55),transparent 18%,transparent 82%,rgba(0,0,0,.55)),
+  repeating-linear-gradient(90deg,#3A2216 0 58px,#2E1A10 58px 60px,#43281A 60px 118px,#2A170E 118px 120px);
+  padding-bottom:40px;border-top:6px solid #1a0f08;border-bottom:6px solid #1a0f08}
+#arabic .sec-head{background:linear-gradient(rgba(12,4,10,.82),rgba(12,4,10,.82));padding:18px 22px;border-radius:10px;box-shadow:0 0 0 2px rgba(242,196,109,.35),0 10px 30px rgba(0,0,0,.5);max-width:820px}
+.ar-sky{opacity:.75;mix-blend-mode:screen}
+
+/* desk */
+.r8-desk{position:relative;width:min(1400px,calc(100vw - 32px));margin-top:-6px;height:22px;border-radius:4px;
+  background:linear-gradient(#8A5A34,#6B4224 45%,#4A2C16);box-shadow:0 3px 0 #2A170E,0 18px 30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,220,170,.35)}
+.r8-desk::before,.r8-desk::after{content:"";position:absolute;top:22px;width:22px;height:60px;background:linear-gradient(90deg,#4A2C16,#6B4224,#3A2212)}
+.r8-desk::before{left:6%}.r8-desk::after{right:6%}
+.r8-left,.r8-right{position:absolute;bottom:100%;display:flex;align-items:flex-end;gap:16px}
+.r8-left{left:0}.r8-right{right:0}
+.ar-wrap{gap:26px}
+.ar-wrap .ar-machine{margin-bottom:-18px;z-index:2}
+
+/* lava lamp */
+.r8-lava{position:relative;width:64px;display:grid;justify-items:center}
+.r8-lava .cap{width:26px;height:16px;border-radius:4px 4px 0 0;background:linear-gradient(90deg,#6E6694,#F4F0FF,#8E86B3);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+.r8-lava .glass{position:relative;width:46px;height:120px;overflow:hidden;clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);
+  background:linear-gradient(90deg,rgba(255,255,255,.15),transparent 30%),linear-gradient(#FF4FA0,#B53CFF 60%,#6A1FB0);box-shadow:0 0 30px rgba(255,79,160,.6)}
+.r8-lava .glass i{position:absolute;left:50%;width:22px;height:26px;border-radius:50%;background:#FFE14A;filter:blur(1px);box-shadow:0 0 14px #FFB84A;translate:-50% 0}
+.r8-lava .glass i:nth-child(1){bottom:6px;width:32px;height:16px;animation:r8b1 14s ease-in-out infinite}
+.r8-lava .glass i:nth-child(2){bottom:20px;animation:r8b2 17s ease-in-out infinite}
+.r8-lava .glass i:nth-child(3){bottom:40px;width:14px;height:18px;animation:r8b3 21s ease-in-out infinite}
+.r8-lava .glass i:nth-child(4){top:4px;width:18px;height:12px;animation:r8b2 19s ease-in-out infinite reverse}
+@keyframes r8b1{50%{transform:scale(1.2,.8)}}
+@keyframes r8b2{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-70px) scale(.8,1.25)}}
+@keyframes r8b3{0%,100%{transform:translate(-6px,0)}50%{transform:translate(6px,-50px) scale(1.3)}}
+.r8-lava .base{width:64px;height:40px;background:linear-gradient(90deg,#6E6694,#F4F0FF 45%,#8E86B3);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);margin-top:-1px}
+.r8-lava::after{content:"";position:absolute;left:-40px;right:-40px;bottom:-30px;height:60px;background:radial-gradient(rgba(255,79,160,.35),transparent 70%);pointer-events:none}
+
+/* VHS */
+.r8-vhs{width:150px;height:30px;background:#141418;border-radius:3px;position:relative;box-shadow:0 0 0 1px #000,0 4px 6px rgba(0,0,0,.5);display:grid;align-content:center;padding:0 8px;text-align:left}
+.r8-vhs span{font:700 .42rem "Fredoka",sans-serif;letter-spacing:.08em;color:#fff;background:#C8102E;padding:1px 4px;border-radius:2px;justify-self:start}
+.r8-vhs span b{color:#FFE04A}
+.r8-vhs span.b{background:#FFE04A;color:#141418;margin-top:3px}
+
+/* walkie, d20, cube */
+.r8-walkie,.r8-d20{position:relative;border:0;background:none;padding:0;cursor:pointer}
+.r8-walkie svg{width:46px;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6));transform:rotate(-6deg);transition:transform .2s}
+.r8-walkie:hover svg{transform:rotate(-2deg) translateY(-3px)}
+.r8-walkie.on .led{fill:#4BFF6A;filter:drop-shadow(0 0 4px #4BFF6A)}
+.r8-d20 svg{width:58px;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6));transition:transform .2s}
+.r8-d20:hover svg{transform:translateY(-3px) rotate(-6deg)}
+.r8-d20.roll svg{animation:r8roll .95s cubic-bezier(.2,.7,.3,1)}
+@keyframes r8roll{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-40px) rotate(400deg)}100%{transform:translateY(0) rotate(720deg)}}
+.r8-cube svg{width:56px;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6));transform:rotate(4deg)}
+.r8-walkie:focus-visible,.r8-d20:focus-visible{outline:3px solid #F2C46D;outline-offset:3px;border-radius:6px}
+.r8-say{position:absolute;bottom:calc(100% + 10px);left:50%;translate:-50% 0;white-space:nowrap;z-index:5;
+  background:#0E0E12;color:#4BFF6A;border:1px solid #4BFF6A;font:700 .78rem ui-monospace,monospace;padding:6px 10px;border-radius:6px;
+  box-shadow:0 0 14px rgba(75,255,106,.35);animation:r8say 3s forwards;pointer-events:none}
+.r8-d20 .r8-say{color:#FFE9A8;border-color:#B53CFF;box-shadow:0 0 14px rgba(181,60,255,.5);background:#1A0A2E}
+@keyframes r8say{0%{opacity:0;margin-bottom:-6px}8%,85%{opacity:1;margin-bottom:0}100%{opacity:0}}
+
+/* posters + polaroid flanking the light wall */
+.r8-deco{position:absolute;inset:0;pointer-events:none}
+.r8-poster{position:absolute;top:6px;width:120px;padding:16px 10px 12px;display:grid;gap:2px;text-align:center;box-shadow:0 8px 18px rgba(0,0,0,.6)}
+.r8-poster.p1{right:calc(100% + 28px);transform:rotate(-4deg);background:linear-gradient(#1A0A2E,#3A1066 60%,#FF4FA0);border:3px solid #fff}
+.r8-poster.p1 b{font:400 1.1rem "Audiowide",sans-serif;color:#5FF6FF;text-shadow:0 0 8px #5FF6FF}
+.r8-poster.p1 i{font:italic 400 1.35rem "Audiowide",sans-serif;color:#FF9AE4;text-shadow:0 0 10px #FF4FA0}
+.r8-poster.p1 em{font:700 .8rem "Fredoka",sans-serif;color:#FFE04A;font-style:normal;letter-spacing:.1em}
+.r8-poster.p1 small{font:700 .45rem "Fredoka",sans-serif;color:#fff;letter-spacing:.14em}
+.r8-poster.p2{left:calc(100% + 28px);top:24px;transform:rotate(3deg);background:#0D1B3A;border:3px solid #E9E2D0}
+.r8-poster.p2 small{font:700 .5rem "Fredoka",sans-serif;color:#9FD0F7;letter-spacing:.16em}
+.r8-poster.p2 small:last-child{font:600 .95rem "Caveat",cursive;letter-spacing:0;color:#fff}
+.r8-poster.p2 b{font:700 1.2rem "Libre Baskerville",serif;color:#E9F6FF;text-shadow:0 0 10px #9FD0F7}
+.r8-poster.p2 em{font:700 1.1rem "Libre Baskerville",serif;color:#FF4A3D;font-style:normal}
+.r8-poster.p2::before{content:"❄ ❅ ❆";display:block;color:#9FD0F7;letter-spacing:.4em;font-size:.8rem}
+.pin{position:absolute;top:-6px;left:50%;translate:-50% 0;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a8a,#C8102E);box-shadow:0 2px 2px rgba(0,0,0,.5)}
+.r8-pola{position:absolute;left:calc(100% + 40px);top:230px;width:118px;background:#FBF8F0;padding:7px 7px 6px;transform:rotate(-5deg);box-shadow:0 8px 18px rgba(0,0,0,.6);display:grid;gap:4px}
+.r8-pola .ph{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(#3A1066,#C8102E);aspect-ratio:1;align-items:end;overflow:hidden}
+.r8-pola img{width:100%;height:auto;display:block}
+.r8-pola>span:last-child{font:600 1rem "Caveat",cursive;color:#3A2378;text-align:center}
+
+/* the stuff outside the wall only fits on wide screens */
+@media (max-width:1240px){.r8-deco{display:none}
+  .r8-desk{margin-top:150px;width:min(980px,100%)}.ar-wrap .ar-machine{margin-bottom:0}.r8-left{left:20px}.r8-right{right:20px}}
+@media (max-width:1100px){.r8-vhs{display:none}}
+@media (max-width:700px){
+  #arabic{background:repeating-linear-gradient(90deg,#3A2216 0 38px,#2E1A10 38px 40px,#43281A 40px 78px,#2A170E 78px 80px)}
+  .r8-desk{height:16px;margin-top:84px;width:100%}
+  .r8-left{left:4px}.r8-right{right:4px;gap:10px}
+  .r8-lava{transform:scale(.62);transform-origin:bottom left}
+  .r8-walkie svg{width:32px}.r8-d20 svg{width:44px}.r8-cube svg{width:40px}
+  .r8-say{font-size:.62rem;left:auto;right:0;translate:0 0}
+  .ar-wrap .ar-machine{margin-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){.r8-lava .glass i,.r8-d20.roll svg{animation:none}}
+.r8-desk{justify-self:center;margin-inline:calc((100% - min(1400px,calc(100vw - 32px))) / 2)}
+@media (max-width:1240px){.r8-desk{margin-inline:0}}
+/* layout fix: the site column is ~960px, so everything lives inside it */
+.r8-desk{margin-inline:0!important;width:100%!important;margin-top:150px}
+.ar-wrap .ar-machine{margin-bottom:0}
+.r8-left{left:20px}.r8-right{right:20px}
+.r8-vhs{display:grid!important}
+.r8-deco{display:block!important}
+.r8-poster{width:96px;padding:12px 8px 9px;z-index:4}
+.r8-poster.p1{right:auto;left:-26px;top:-34px}
+.r8-poster.p2{left:auto;right:-26px;top:-30px}
+.r8-poster.p1 b{font-size:.85rem}.r8-poster.p1 i{font-size:1.05rem}.r8-poster.p2 b{font-size:.95rem}
+.r8-pola{left:auto;right:-18px;top:auto;bottom:-46px;width:96px;z-index:4}
+.ar-machine{position:relative}
+@media (max-width:700px){
+  .r8-desk{margin-top:84px}.r8-vhs{display:none!important}
+  .r8-poster,.r8-pola{transform:scale(.7)}
+  .r8-poster.p1{left:-30px;top:-44px;transform:scale(.62) rotate(-4deg)}
+  .r8-poster.p2{right:-30px;top:-44px;transform:scale(.62) rotate(3deg)}
+  .r8-pola{right:-26px;bottom:-60px;transform:scale(.62) rotate(-5deg)}
+}
+.r8-poster.p1{left:-74px}.r8-poster.p2{right:-74px}
+.r8-lava{transform:scale(1.25);transform-origin:bottom left}
+.r8-walkie svg{width:56px}.r8-d20 svg{width:68px}.r8-cube svg{width:64px}
+@media (max-width:700px){.r8-poster.p1{left:-36px}.r8-poster.p2{right:-36px}.r8-lava{transform:scale(.62)}.r8-walkie svg{width:32px}.r8-d20 svg{width:44px}.r8-cube svg{width:40px}}
+/* plain 80s (no Stranger Things): readable neon title, posters on the wall beside the handle */
+#arabic .sec-head h2{color:#FF9AE4;text-shadow:0 0 12px rgba(255,79,160,.7),0 2px 0 #3A1066}
+#arabic .sec-head p{color:#F3E9FF}
+.r8-poster.p1{left:40px!important;top:-190px!important}
+.r8-poster.p2{right:110px!important;left:auto!important;top:-180px!important}
+@media (max-width:700px){.r8-poster.p1{left:-10px!important;top:-150px!important}.r8-poster.p2{right:-10px!important;top:-150px!important}}
+/* small tabs: posters would cover the title, so they tuck away */
+@media (max-width:1000px){.r8-poster{display:none!important}}

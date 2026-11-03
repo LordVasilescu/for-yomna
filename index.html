@@ -1122,6 +1122,37 @@
 <div class="dock-h">✦ for you ✦</div>
 </nav>
 <script>(function(){var b=[].slice.call(document.querySelectorAll('#dock .beacon'));b.slice(0,-1).forEach(function(e){e.classList.remove('beacon');});})();   // only the newest gift calls out; the others just glow NEW</script>
+<style>
+/* the dock folds into one gift button so it never covers the page (© 2026 Mathew) */
+#dock{transition:padding .35s,border-radius .35s,box-shadow .35s}
+#dock>.cs-item,#dock>.dock-h{transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.3,1.2)}
+#dock.shut{padding:0;background:none;box-shadow:none;gap:0}
+#dock.shut>.cs-item,#dock.shut>.dock-h{display:none}
+.dock-tg{position:relative;display:flex;align-items:center;gap:9px;padding:7px 16px 7px 7px;border:0;border-radius:999px;cursor:pointer;
+  font:600 .95rem "Fredoka",sans-serif;color:#FFE9B0;letter-spacing:.04em;
+  background:linear-gradient(180deg,#5a2490,#2a0b4c);box-shadow:0 0 0 1.5px #F2C46D,0 0 0 4px rgba(107,79,28,.5),0 10px 26px rgba(0,0,0,.4);transition:transform .2s}
+.dock-tg:hover{transform:translateY(-2px)}
+.dock-tg .gi{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8a3ac8,#2a0a4a);box-shadow:inset 0 0 0 1.5px #F2C46D;font-size:1.25rem}
+.dock-tg .ct{position:absolute;top:-6px;left:30px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#E8364F;color:#fff;font:700 .7rem/20px "Fredoka",sans-serif;text-align:center;box-shadow:0 0 0 2px #2a0b4c;animation:dkpulse 2.4s ease-in-out infinite}
+.dock-tg .ct:empty{display:none}
+@keyframes dkpulse{50%{transform:scale(1.15)}}
+#dock:not(.shut) .dock-tg .lb::after{content:" ✕";opacity:.7}
+#dock:not(.shut)>.cs-item{animation:dkin .35s cubic-bezier(.2,.8,.3,1.2) backwards}
+@keyframes dkin{from{opacity:0;transform:translateY(12px) scale(.9)}}
+#dock .cs-item.seen .new{display:none}
+@media (max-width:640px){.dock-tg{padding:5px 12px 5px 5px;font-size:.82rem}.dock-tg .gi{width:34px;height:34px;font-size:1.05rem}}
+@media (prefers-reduced-motion:reduce){.dock-tg .ct,#dock:not(.shut)>.cs-item{animation:none}}
+</style>
+<script>(function(){var d=document.getElementById('dock');if(!d)return;
+var t=document.createElement('button');t.type='button';t.className='dock-tg';t.setAttribute('aria-expanded','false');
+t.innerHTML='<span class="gi" aria-hidden="true">🎁</span><span class="lb">For you</span><span class="ct"></span>';
+d.insertBefore(t,d.firstChild);d.classList.add('shut');
+function count(){var n=[].filter.call(d.querySelectorAll('.cs-item:not([hidden])'),function(e){return e.querySelector('.new')&&!e.classList.contains('seen');}).length;t.querySelector('.ct').textContent=n||'';}
+function set(open){d.classList.toggle('shut',!open);t.setAttribute('aria-expanded',open);}
+t.onclick=function(e){e.stopPropagation();set(d.classList.contains('shut'));};
+document.addEventListener('click',function(e){if(!d.classList.contains('shut')&&!d.contains(e.target))set(false);});
+addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+count();setTimeout(count,1500);})();</script>
 <canvas id="stars"></canvas>
 <div class="wrap">
 
@@ -1379,6 +1410,19 @@
   </div>
   <div class="env-stage" id="env-stage" aria-hidden="true"></div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="e-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B8893A"/><stop offset=".5" stop-color="#F6DE9C"/><stop offset="1" stop-color="#B8893A"/></linearGradient></defs></svg>
+
+  <section id="arabic" hidden>
+    <div class="sec-head">
+      <span class="kicker">Mixtape</span>
+      <h2>Arabic from Abdurrahman</h2>
+      <p>I recorded these myself. Pick a tape, and it plays.</p>
+    </div>
+    <div class="ar-wrap"><div class="ar-sky" aria-hidden="true"><div class="ar-sun"></div><div class="ar-horizon"></div><div class="ar-grid"></div></div>
+      <div class="ar-deck"></div>
+      <div class="ar-card" aria-live="polite"></div>
+      <div class="ar-rack"><h3>MY TAPES FOR YOU</h3><div class="ar-shelf"></div></div>
+    </div>
+  </section>
 
   <section id="lantern">
     <div class="sec-head">
@@ -2324,6 +2368,12 @@
 })();
 </script>
 <script type="module" src="3d/engine.js"></script>
+<link rel="stylesheet" href="ar/ar.css?v=4">
+<script src="ar/phrases.js?v=36"></script>
+<script src="ar/deck.js?v=4"></script>
+<script src="ar/ar.js?v=6" defer></script>
+<link rel="stylesheet" href="ar/room80s.css?v=3">
+<script src="ar/room80s.js?v=3" defer></script>
 <script type="module" src="3d/catch.js"></script>
 <script type="module" src="3d/base.js"></script>
 <script>
@@ -2389,4 +2439,9 @@
     setTimeout(function(){if(!window.YCS&&!cs.hidden)window.YSorryFallback();},45000);}
 })();
 </script>
-
+<script>
+/* fit the whole page to the tab: the 1000px column scales up smoothly on big tabs, phones keep their own layout */
+(function(){var w=document.querySelector('.wrap');if(!w)return;var raf=0;
+function fit(){raf=0;var vw=document.documentElement.clientWidth,z=vw>1180?Math.min(1+(vw-1180)/1180*.3,1.2):1;w.style.zoom=z===1?'':z.toFixed(3);}
+addEventListener('resize',function(){if(!raf)raf=requestAnimationFrame(fit);});fit();})();
+</script>
