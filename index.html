@@ -527,12 +527,25 @@
   .letter-veil.on .keep-rose.go:not(.kept){animation:btnGlow 2.2s ease-in-out 5.4s infinite}
   .letter.with-rose .fold-back{margin-top:clamp(40px,8vw,52px)}
   @media (prefers-reduced-motion:reduce){.e-ring,.e-sheet.call{animation:none}.env:not(.opened) .e-seal,.env:not(.opened) .e-sealtop,.env-hint span,.env-hint b,.stage-hint.on,.fold-back{animation:none}}
+  /* winter envelopes: every letter has its own paper, ribbon, wax and winter sprig */
+  .env.wx .e-ribbon i{background:var(--rib)}
+  .env.wx .e-seams .hair{stroke:var(--hair)}
+  .env.wx .f-edge path{stroke:var(--hair)}
+  .env.wx .e-seal svg,.env.wx .e-sealtop svg,.env.wx .f-seal svg{filter:var(--sealf)}
+  .env.wx::before{content:"";position:absolute;inset:-14px;border-radius:22px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,var(--glow),transparent 72%);animation:none}
+  .env.wx.lt .e-seams .seam{stroke:rgba(70,50,120,.28)}
+  .env.wx.lt .e-label small{background-image:linear-gradient(100deg,#8A5FB8 0%,#5A3492 30%,#8A5FB8 50%,#5A3492 70%,#8A5FB8 100%)}
+  .env.wx.lt .e-label span{color:#3A2360;text-shadow:none;font-weight:600}
+  .e-snow{inset:0;width:100%;height:100%;z-index:9;pointer-events:none;overflow:visible;filter:drop-shadow(0 2px 2px rgba(20,30,70,.28))}
+  .e-snow .sh{fill:rgba(150,178,222,.55)}.e-snow .sn{fill:#FDFEFF}
+  .e-snow .fl{fill:#fff;opacity:.85}
+  .env-stage .env .e-snow .cap{display:none}
   .env.special .e-ribbon i{background:linear-gradient(180deg,#A87A2E 0%,#F6DE9C 28%,#E2B866 52%,#9C6E25 82%,#D9AE5C 100%)}
   .env.special .e-seams .hair{stroke:rgba(246,222,156,.85)}
   .env.special::before{content:"";position:absolute;inset:-18px;border-radius:24px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(246,210,140,.42),rgba(200,140,230,.18) 60%,transparent);animation:specialAura 3.2s ease-in-out infinite}
   @keyframes specialAura{0%,100%{opacity:.55;transform:scale(.97)}50%{opacity:1;transform:scale(1.03)}}
   .env.special .e-label span{font-size:6.6cqw;font-weight:600}
-  @media (min-width:641px){.envelopes .env[data-i="6"]{grid-column:2}}
+  
   .letter.special::before{border-color:rgba(184,137,58,.75);box-shadow:inset 0 0 0 3px #FFFBF2,inset 0 0 0 4px rgba(184,137,58,.45)}
   .letter.special .when{font-size:clamp(2.3rem,6.4vw,2.9rem)}
   .letter p.ar{font-family:"Amiri",serif;font-weight:700;font-size:clamp(1.6rem,4.6vw,2rem);color:#8E1426;text-align:center;margin:.5em 0 .2em;line-height:1.5}
@@ -638,9 +651,9 @@
   }
 
   /* the reading room: candlelight, a letter that unfolds, words that arrive like fresh ink */
-  .letter-veil{position:fixed;inset:0;z-index:70;display:flex;padding:24px 16px;overflow:auto;overscroll-behavior:contain;background:transparent;transition:background .8s ease}
+  .letter-veil{position:fixed;inset:0;z-index:70;display:flex;padding:24px 16px;overflow:auto;overscroll-behavior:contain;background:transparent;transition:background .35s ease}
   .letter-veil[hidden]{display:none}
-  .letter-veil::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity 1s ease;
+  .letter-veil::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease;
     background:radial-gradient(60% 55% at 50% 52%,rgba(255,196,128,.16),rgba(255,170,110,.05) 45%,transparent 70%),radial-gradient(120% 100% at 50% 50%,transparent 50%,rgba(4,0,14,.6))}
   .letter-veil.dim{background:rgba(16,8,34,.84);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
   .letter-veil.dim::before{opacity:1}
@@ -1402,6 +1415,8 @@ count();setTimeout(count,1500);})();</script>
         <button class="env" type="button" data-i="4" aria-label="Open when it's a hard day"><span class="paper"></span><span class="peek"></span><span class="flap"></span><span class="seal" aria-hidden="true"><i>Y</i><i>Y</i></span><span class="label"><small>open when</small><span>it's a hard day</span></span></button>
         <button class="env" type="button" data-i="5" aria-label="Open when you need a laugh"><span class="paper"></span><span class="peek"></span><span class="flap"></span><span class="seal" aria-hidden="true"><i>Y</i><i>Y</i></span><span class="label"><small>open when</small><span>you need a laugh</span></span></button>
         <button class="env" type="button" data-i="6" aria-label="A thank you, for you"></button>
+        <button class="env" type="button" data-i="7" aria-label="Open when it’s raining"></button>
+        <button class="env" type="button" data-i="8" aria-label="Open when patience is hard"></button>
     </div>
   </section>
   <div class="letter-veil" id="letter-veil" hidden role="dialog" aria-modal="true" aria-labelledby="letter-when">
@@ -1855,12 +1870,13 @@ count();setTimeout(count,1500);})();</script>
 
   /* ---------- open when letters ---------- */
   (function(){
-    var L=[{"when":"you had a long day teaching","body":["Go eat something good first.","If you want, we can try to play something easy and not think about anything.","Either way, I hope you relax and enjoy the rest of your evening."],"old":true},{"when":"you can't sleep","body":["Put the phone down after this one. I mean it.","Breathe in slow. Hold it. Let it go. One more time.","You always help me calm down. Now it's my turn to help you.","There's nothing left to do tonight. Nothing to fix, nowhere to be. You did enough today.","Close your eyes. Sweet dreams, inshallah. Sleep blissfully and comfortably. Good night.",{"ar":"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا"}],"sleep":true},{"when":"you miss me","body":[],"rose":true},{"when":"you're happy","body":["Good. That's how it should be.","Hold onto it. Don't let anything or anyone take it from you today.","When you're happy, I can tell, even from across the ocean. It makes my whole day better.","Go enjoy it. Eat something good. Say alhamdulillah.","Then tell me about it later. I want to hear everything.",{"ar":"ربنا يديمها عليكي"}]},{"when":"it's a hard day","body":["It's okay to not be okay today. Some days are meant to be like this.","When nobody understands, ask Allah to ease it. He understands all of it.","I can't always fix how you feel, and I won't pretend I can. But I'm thinking about you, and I know Allah is taking care of you.","Drink some water, or make some tea. Rest. Take it slow.","I'm thinking of you today.",{"ar":"ربنا معاكي"}]},{"when":"you need a laugh","body":[],"video":"video/laugh2.mp4"},{"when":"a thank you","kicker":"for you","title":"A thank you","sub":"from me, to you","special":true,"body":["I don't waste words, so here it is straight.","Thank you for letting me trust you with the deep things. That kind of trust isn't something I hand out.","Thank you for making it easy to be clear with you. I say what I mean, and you actually hear it.","Thank you for your patience. For listening all the way through. For putting in the work to understand how my mind runs.","Most people don't. You did. I won't forget it.",{"ar":"شكرًا يا يُمنى"}]}];
+    var L=[{"when":"you had a long day teaching","body":["I know how it goes. School all day, then lessons after. You eat, then you sleep.","You taught yourself English from podcasts and movies, and you didn’t give up. Now a room full of kids gets to learn it from you. They’re lucky.","Tonight you don’t have to be the teacher. Go to your room, turn on your colored lights, and rest.","Did you eat? You ask me every day. Now I’m asking you.","I’m proud of you, boo. You are mumtaz.",{"ar":"ربنا يقويكي"}],"winter":true},{"when":"you can't sleep","body":["Put the phone down after this one. I mean it.","You taught me what to read before sleep. So read the end of Al-Baqara, slowly.","Remember how we work. You sleep, I wake up. I wake up, you sleep. Someone is always awake making dua for you.","You told me once you slept like a dead fish floating on the water. Do that again.","Leave everything with Allah tonight. Tesbahi ala kheir, boo.",{"ar":"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا"}],"sleep":true},{"when":"you miss me","body":[],"rose":true,"winter":true},{"when":"you're happy","body":["Good. I can feel it from here. You said you can feel it without me saying. Same.","Say alhamdulillah first. Then send me the dancing one so I know for sure.","You told me happy times go fast like the wind. So don’t rush this one. Stay in it.","Go walk by the sea if you can. Smell it for me.","Then tell me everything. You know I’m curious too.",{"ar":"ربنا يديمها عليكي"}]},{"when":"it's a hard day","body":["You don’t have to be okay today. And you don’t have to explain it to me.","You said it yourself: what Allah chooses for you will be for you, whatever happens. He will ease it.","You told me, when I overthink, come and talk to you, and we can solve it together. It goes both ways. Talk to me about anything. I won’t judge and I won’t leave.","Make your dua. Make some tea. I’m making dua for you too.",{"ar":"ربنا معاكي"}]},{"when":"you need a laugh","body":[],"video":"video/laugh2.mp4"},{"when":"a thank you","kicker":"for you","title":"A thank you","sub":"from me, to you","special":true,"body":["I’ll say it straight.","Thank you for trusting me with your number. I was an alien on WhatsApp and you stayed anyway.","Thank you for the voice notes. For teaching me the salam, then the tashahhud, one line at a time, and never judging.","Thank you for telling me to be Muslim for myself, not for you. I am. But Allah used you to open the door, and I won’t forget it.","Thank you for asking if I ate. Every single day.","You saw a little light in me before I did. Alhamdulillah for you.",{"ar":"شكرًا يا يُمنى"}]},{"when":"it’s raining","winter":true,"body":["It’s raining in Alexandria. That means lentil soup and bread.","You told me you make dua in the rain. Make one for us.","I’ll make one from here, dry and jealous.","One day, in sha Allah, I’ll see that rain myself.",{"ar":"اللهم صيّبًا نافعًا"}]},{"when":"patience is hard","winter":true,"body":["I know. Patience is the hard part. You said it’s a test for us.","I’m not going anywhere. I’m working on it every day, quietly.","All we can say right now is in sha Allah. You taught me that. When Allah answers, we’ll say alhamdulillah.","Until then: you sleep, I wake up. I wake up, you sleep.","I’m on my way, in sha Allah.",{"ar":"يا رب"}]}];
     // each letter has its own purple and its own pressed flower
-    var PAPER=[['#8A6CBE','#6C50A2','#3A2760'],['#5C4A98','#42327A','#22173F'],['#8E4580','#702E66','#3A1335'],['#977DCB','#7A5EB2','#3F2E68'],['#6E55A6','#543E8A','#2A1D4E'],['#A066B8','#82499C','#45225A'],['#563093','#3D1E70','#1C0B38']];
-    var REST=[-1.6,1.1,-.6,.9,-1.2,1.5,0];
+    var PAPER=[['#F6F2FB','#DCD2EC','#A698C4'],['#5C4A98','#42327A','#22173F'],['#F3F4FC','#D5D6EE','#9C9CC6'],['#977DCB','#7A5EB2','#3F2E68'],['#6E55A6','#543E8A','#2A1D4E'],['#A066B8','#82499C','#45225A'],['#563093','#3D1E70','#1C0B38'],['#EEF5FB','#CFDDEE','#93A6C6'],['#F6F2FB','#DCD2EC','#A698C4']];
+    var REST=[-1.6,1.1,-.6,.9,-1.2,1.5,-.8,.7,-1.3];
     var box=document.getElementById('envelopes'),veil=document.getElementById('letter-veil'),letter=document.getElementById('letter'),wEl=document.getElementById('letter-when'),bEl=document.getElementById('letter-body'),xBtn=document.getElementById('letter-x'),stage=document.getElementById('env-stage');
     if(!box)return;document.body.appendChild(veil);document.body.appendChild(stage);try{if(/[?&]letters=fresh/.test(location.search))localStorage.removeItem('yomna-letters2');}catch(e){}var opened={};try{opened=JSON.parse(localStorage.getItem('yomna-letters2')||'{}')||{};}catch(e){}
+    try{if(!localStorage.getItem('yomna-l3')){opened=opened[5]?{5:1}:{};localStorage.setItem('yomna-letters2',JSON.stringify(opened));localStorage.setItem('yomna-l3','1');}}catch(e){}
     function save(){try{localStorage.setItem('yomna-letters2',JSON.stringify(opened));}catch(e){}}
 
     /* ---------- pressed flowers ---------- */
@@ -1886,11 +1902,12 @@ count();setTimeout(count,1500);})();</script>
     function rWrap(inner){return '<svg viewBox="0 0 100 150" aria-hidden="true">'+inner+'</svg>';}
     var LEAF='#5F7C4A',LEAF2='#6F8C58',RED=['#F48A98','#C81E3C','#6A0418'];
     // long day: one soft lavender rose, wide open
-    function rose0(){return rWrap(stem('M50 148 C48 118 52 90 50 62',2)+lf(50,112,-150,22,9,LEAF)+lf(50,96,-28,20,8,LEAF2)+roseHead(50,44,1.25,-4,RC[0],true));}
+    var ICEC=['#E4F5FC','#93CDE8','#3F86B4'];
+    function rose0(){return rWrap(stem('M50 148 C48 118 52 90 50 62',2)+lf(50,112,-150,22,9,LEAF)+lf(50,96,-28,20,8,LEAF2)+roseHead(50,44,1.25,-4,ICEC,true));}
     // can't sleep: a pale moonlight bud on a long stem
     function rose1(){return rWrap(stem('M48 148 C52 116 46 80 52 44',1.8)+lf(50,104,-30,20,7,LEAF2)+lf(49,124,-155,16,6,LEAF)+roseBud(52,30,1.15,6,RC[1]));}
     // miss me: two roses leaning on each other
-    function rose2(){return rWrap(stem('M44 148 C44 116 40 90 40 64',1.8)+stem('M48 148 C54 112 64 84 66 52',1.8)+lf(42,112,-150,18,7,LEAF)+lf(58,100,-35,18,7,LEAF2)+roseHead(66,40,.95,14,RED,false)+roseHead(40,50,1.05,-10,RED,true));}
+    function rose2(){return rWrap(stem('M44 148 C44 116 40 90 40 64',1.8)+stem('M48 148 C54 112 64 84 66 52',1.8)+lf(42,112,-150,18,7,LEAF)+lf(58,100,-35,18,7,LEAF2)+roseHead(66,40,.95,14,ICEC,false)+roseHead(40,50,1.05,-10,ICEC,true));}
     // happy: a deep royal purple rose in full bloom, and a bud on its way
     function rose3(){return rWrap(stem('M48 148 C48 118 50 90 50 64',2)+stem('M50 100 C62 88 72 70 76 44',1.4)+lf(49,122,-150,20,8,LEAF)+lf(51,108,-25,18,7,LEAF2)+roseHead(48,46,1.2,-6,RED,true)+roseBud(78,34,.62,18,RC[3]));}
     // hard day: a dusty mauve rose, half open, held in a lot of leaves
@@ -1900,7 +1917,41 @@ count();setTimeout(count,1500);})();</script>
       lf(49,118,-150,17,7,LEAF)+lf(49,104,-28,16,6.5,LEAF2)+roseHead(36,34,.62,-14,RC[5],true)+roseHead(62,28,.58,12,RED,false)+roseHead(54,54,.66,0,RC[5],true));}
         // thank you: a red rose and a purple one, crossed
     function rose6(){return rWrap(stem('M40 148 C42 116 46 90 52 58',1.8)+stem('M60 148 C56 114 50 88 40 62',1.8)+lf(44,112,-150,19,7.5,LEAF)+lf(54,100,-30,19,7.5,LEAF2)+lf(46,82,200,15,6,LEAF)+roseHead(38,50,1.0,-14,RC[0],true)+roseHead(58,42,1.12,10,RED,true));}
-    var FLOWER=[rose0,rose1,rose2,rose3,rose4,rose5,rose6];
+    function rose7(){return rWrap(stem('M48 148 C52 116 46 80 52 44',1.8)+lf(50,104,-30,20,7,LEAF2)+lf(49,124,-155,16,6,LEAF)+roseBud(52,30,1.15,6,ICEC));}
+    function rose8(){return rWrap(stem('M48 148 C48 118 50 90 50 64',2)+stem('M50 100 C62 88 72 70 76 44',1.4)+lf(49,122,-150,20,8,LEAF)+lf(51,108,-25,18,7,LEAF2)+roseHead(48,46,1.2,-6,ICEC,true)+roseBud(78,34,.62,18,RC[3]));}
+    /* ---------- winter sprigs ---------- */
+    function pine(x,y,rot,s){var g='<g transform="translate('+x+' '+y+') rotate('+rot+') scale('+s+')"><path d="M0 0 L0 -46" stroke="#4A3B2A" stroke-width="1.6" stroke-linecap="round"/>';
+      for(var k=0;k<9;k++){var yy=-4-k*4.6,l=13-k*1.05;g+='<path d="M0 '+yy+' L'+(-l)+' '+(yy-l*.55)+' M0 '+yy+' L'+l+' '+(yy-l*.55)+'" stroke="'+(k%2?'#2F6B4F':'#3F8463')+'" stroke-width="1.6" stroke-linecap="round"/>';}
+      return g+'<path d="M-10 -11 l3 -1.6 M9 -20 l-3 -1.6 M-7 -29 l3 -1.6 M5 -37 l-2 -1.2 M0 -46 l0 -2" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".95"/></g>';}
+    function berries(x,y,rot,s){var b=function(cx,cy,r){return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#C4162F"/><circle cx="'+(cx-r*.3)+'" cy="'+(cy-r*.35)+'" r="'+(r*.32)+'" fill="#FF9AA6"/>';};
+      return '<g transform="translate('+x+' '+y+') rotate('+rot+') scale('+s+')"><path d="M0 0 C2 -14 -2 -26 0 -40 M0 -14 C6 -18 10 -22 12 -27 M0 -24 C-6 -27 -9 -31 -11 -36 M0 -34 C4 -38 6 -42 7 -46" fill="none" stroke="#5A3D2B" stroke-width="1.4" stroke-linecap="round"/>'+b(12,-29,4)+b(-11,-38,4)+b(7,-48,3.6)+b(0,-42,3.8)+b(4,-17,3.2)+'<path d="M8.5 -32.6 q3.5 -2.4 7 0 M-14.5 -41.6 q3.5 -2.4 7 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>';}
+    function dust(x,y,s,rot){return '<g transform="translate('+x+' '+y+') rotate('+(rot||0)+') scale('+s+')"><path d="M-15 -15 C-11 -23 -3 -26 3 -23 C9 -26 15 -20 16 -14 C11 -18 7 -16 2 -19 C-3 -16 -9 -18 -15 -15Z" fill="#fff" opacity=".94"/><circle cx="-19" cy="-4" r="1.7" fill="#fff"/><circle cx="19" cy="-2" r="1.4" fill="#fff"/><circle cx="-8" cy="8" r="1.1" fill="#fff" opacity=".8"/></g>';}
+    var WHITE=['#FFFFFF','#E9E4F4','#B8AED2'],MAUVE=['#F0DDEA','#CBA3C4','#8A5E86'],VIO=['#B58AE8','#7A3FC0','#3F156E'];
+    function w0(){return rWrap(pine(60,120,38,1.0)+stem('M50 148 C48 118 52 90 50 62',2)+lf(50,112,-150,22,9,LEAF)+lf(50,96,-28,20,8,LEAF2)+roseHead(50,44,1.25,-4,ICEC,true)+dust(50,44,1.25,-4));}
+    function w1(){return rWrap(stem('M48 148 C52 116 46 80 52 44',1.8)+lf(50,104,-30,20,7,LEAF2)+lf(49,124,-155,16,6,LEAF)+roseBud(52,30,1.25,6,WHITE)+'<circle cx="50" cy="14" r="2.2" fill="#fff"/><circle cx="58" cy="20" r="1.5" fill="#fff"/><circle cx="44" cy="24" r="1.3" fill="#fff"/>');}
+    function w2(){return rWrap(stem('M44 148 C44 116 40 90 40 64',1.8)+stem('M48 148 C54 112 64 84 66 52',1.8)+lf(42,112,-150,18,7,LEAF)+lf(58,100,-35,18,7,LEAF2)+roseHead(66,40,.95,14,ICEC,false)+dust(66,40,.95,14)+roseHead(40,50,1.05,-10,ICEC,true)+dust(40,50,1.05,-10));}
+    function w3(){return rWrap(berries(60,122,40,1.25)+stem('M48 148 C48 118 50 90 50 64',2)+lf(49,122,-150,20,8,LEAF)+lf(51,108,-25,18,7,LEAF2)+roseHead(48,46,1.25,-6,RED,true)+dust(48,46,1.25,-6));}
+    function w4(){return rWrap(pine(40,118,-40,1.0)+stem('M50 148 C49 120 51 92 50 62',2)+lf(50,116,-30,20,8,LEAF2)+lf(50,96,-160,17,7,LEAF2)+roseHead(50,44,1.2,3,MAUVE,false)+dust(50,44,1.2,3));}
+    function w5(){return rWrap(berries(44,128,-44,1.25)+stem('M52 148 C52 120 54 96 56 70',1.8)+lf(53,118,-30,18,7,LEAF2)+roseHead(58,52,1.0,8,RED,true)+dust(58,52,1.0,8)+roseBud(34,62,.7,-20,VIO));}
+    function w6(){return rWrap(pine(62,112,42,1.0)+stem('M40 148 C42 116 46 90 52 58',1.8)+stem('M60 148 C56 114 50 88 40 62',1.8)+lf(44,112,-150,19,7.5,LEAF)+lf(54,100,-30,19,7.5,LEAF2)+roseHead(38,50,1.0,-14,WHITE,true)+roseHead(58,42,1.12,10,RED,true)+dust(58,42,1.12,10));}
+    function w7(){return rWrap(stem('M48 148 C52 116 46 80 52 44',1.8)+lf(50,104,-30,20,7,LEAF2)+lf(49,124,-155,16,6,LEAF)+roseBud(52,30,1.2,6,ICEC)+'<path d="M30 60 q-3 6 0 8 q3 -2 0 -8Z M70 78 q-3 6 0 8 q3 -2 0 -8Z M26 96 q-2.4 5 0 6.6 q2.4 -1.6 0 -6.6Z" fill="#CFE8F7"/>');}
+    function w8(){return rWrap(pine(62,122,40,1.0)+stem('M48 148 C48 118 50 90 50 64',2)+stem('M50 100 C40 88 32 72 28 50',1.4)+lf(49,122,-150,20,8,LEAF)+roseHead(50,46,1.2,-6,ICEC,true)+dust(50,46,1.2,-6)+roseBud(27,40,.66,-16,VIO));}
+    var FLOWER=[w0,w1,w2,w3,w4,w5,w6,w7,w8];
+    var RIB={ice:'linear-gradient(180deg,#6FA9CC 0%,#D9F1FB 26%,#A9D8EE 50%,#5E9AC0 80%,#BCE3F4 100%)',silver:'linear-gradient(180deg,#8E97AE 0%,#F4F7FC 26%,#CDD4E2 50%,#858EA6 80%,#DEE3EE 100%)',gold:'linear-gradient(180deg,#A87A2E 0%,#F6DE9C 28%,#E2B866 52%,#9C6E25 82%,#D9AE5C 100%)',cream:'linear-gradient(180deg,#D8C6A6 0%,#F7EEDC 26%,#EADBC0 50%,#CDB893 80%,#E3D2B3 100%)',purple:'linear-gradient(180deg,#4E2C86 0%,#BC9FEA 26%,#8E68CC 50%,#472678 80%,#A586DC 100%)'};
+    var SEALF={red:'none',purple:'hue-rotate(-78deg) saturate(.9)',blue:'hue-rotate(-135deg) saturate(.75) brightness(1.15)',gold:'hue-rotate(42deg) saturate(.85) brightness(1.75)'};
+    // paper [light, mid, deep], light paper?, ribbon, wax, hairline, glow
+    var WX=[
+      {p:['#F6F2FB','#DCD2EC','#A698C4'],lt:1,rib:'ice',seal:'purple',hair:'rgba(126,104,176,.65)',glow:'rgba(170,220,245,.34)'},
+      {p:['#34427C','#222C5C','#0F1434'],rib:'silver',seal:'blue',hair:'rgba(214,224,244,.6)',glow:'rgba(150,170,240,.26)'},
+      {p:['#EEF6FC','#CFE0F0','#93AACA'],lt:1,rib:'ice',seal:'purple',hair:'rgba(110,130,180,.65)',glow:'rgba(170,220,245,.36)'},
+      {p:['#A23452','#7E1F3C','#400C1E'],rib:'gold',seal:'gold',hair:'rgba(246,222,156,.75)',glow:'rgba(240,150,150,.28)'},
+      {p:['#8A76A8','#6A5890','#352A52'],rib:'cream',seal:'red',hair:'rgba(233,215,190,.6)',glow:'rgba(200,170,230,.26)'},
+      {p:['#2F8A6C','#1F6A52','#0D3A2C'],rib:'cream',seal:'red',hair:'rgba(233,215,170,.65)',glow:'rgba(130,220,180,.24)'},
+      {p:['#5A3298','#3F1F74','#1C0B38'],rib:'gold',seal:'red',hair:'rgba(246,222,156,.85)',glow:'rgba(246,210,140,.4)'},
+      {p:['#7089AC','#566C90','#2A3852'],rib:'silver',seal:'blue',hair:'rgba(220,230,246,.6)',glow:'rgba(150,190,240,.28)'},
+      {p:['#FBF6EE','#EBDFD0','#B8A68C'],lt:1,rib:'purple',seal:'purple',hair:'rgba(126,90,170,.6)',glow:'rgba(200,170,240,.32)'}
+    ];
+    var SNOW='<svg class="e-snow" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><g class="cap"><path class="sh" d="M-3 -2 L303 -2 L303 9 C290 19 276 9 262 13 C246 19 232 8 214 12 C198 17 186 7 168 11 C150 16 138 8 120 12 C104 17 90 7 72 11 C56 16 40 8 26 13 C14 17 6 11 -3 15Z"/><path class="sn" d="M-3 -5 L303 -5 L303 6 C290 16 276 6 262 10 C246 16 232 5 214 9 C198 14 186 4 168 8 C150 13 138 5 120 9 C104 14 90 4 72 8 C56 13 40 5 26 10 C14 14 6 8 -3 12Z"/></g><path class="sn" d="M-3 203 L-3 184 C4 178 14 180 20 186 C28 183 38 187 42 193 C52 191 62 196 68 203Z"/><path class="sn" d="M303 203 L303 181 C296 175 285 178 280 185 C271 182 261 187 257 193 C247 191 237 196 230 203Z"/><circle class="fl" cx="246" cy="46" r="2.2"/><circle class="fl" cx="272" cy="92" r="1.6"/><circle class="fl" cx="222" cy="150" r="1.8"/><circle class="fl" cx="34" cy="150" r="1.5"/><circle class="fl" cx="196" cy="30" r="1.3"/><circle class="fl" cx="284" cy="140" r="1.2"/></svg>';
 
     /* ---------- wax seal, stamped with ي ---------- */
     var sid=0,flying=false;
@@ -1922,8 +1973,8 @@ count();setTimeout(count,1500);})();</script>
         '<span class="e-label"><small>'+(L[i].kicker||'open when')+'</small><span></span></span>'+
         '<span class="e-flap"><span class="f-out"><span class="f-paper"></span><svg class="f-edge" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 1 L150 99 L298 1"/></svg><span class="f-seal">'+sealSVG('top',i*1.7)+'</span></span><span class="f-in"><span class="f-paper"></span></span></span>'+
         '<span class="e-ribbon"><i></i><i></i></span>'+(FLOWER[i]?'<span class="e-sprig">'+FLOWER[i]()+'</span>':'')+
-        '<span class="e-sealtop">'+sealSVG('top',i*1.7)+'</span><span class="e-seal">'+sealSVG('bot',i*1.7)+'</span><span class="e-ring"></span><span class="e-sheen"></span></span>';}
-    function dress(el,i){var p=PAPER[i];el.style.setProperty('--p1',p[0]);el.style.setProperty('--p2',p[1]);el.style.setProperty('--p3',p[2]);el.innerHTML=envInner(i);el.querySelector('.e-label span').textContent=L[i].when;el.classList.toggle('opened',!!opened[i]);el.classList.toggle('special',!!L[i].special);el.classList.toggle('old',!!L[i].old);}
+        '<span class="e-sealtop">'+sealSVG('top',i*1.7)+'</span><span class="e-seal">'+sealSVG('bot',i*1.7)+'</span><span class="e-ring"></span>'+SNOW+'<span class="e-sheen"></span></span>';}
+    function dress(el,i){var w=WX[i],p=w.p;el.classList.add('wx');el.classList.toggle('lt',!!w.lt);el.style.setProperty('--rib',RIB[w.rib]);el.style.setProperty('--sealf',SEALF[w.seal]);el.style.setProperty('--hair',w.hair);el.style.setProperty('--glow',w.glow);el.style.setProperty('--p1',p[0]);el.style.setProperty('--p2',p[1]);el.style.setProperty('--p3',p[2]);el.innerHTML=envInner(i);el.querySelector('.e-label span').textContent=L[i].when;el.classList.toggle('opened',!!opened[i]);el.classList.toggle('special',!!L[i].special);el.classList.toggle('old',!!L[i].old);}
     function setup(b){var i=+b.dataset.i;dress(b,i);b.style.setProperty('--rest',REST[i]+'deg');b.style.setProperty('--d',(i*.13)+'s');}
     box.querySelectorAll('.env').forEach(setup);
 
@@ -2019,10 +2070,11 @@ count();setTimeout(count,1500);})();</script>
     // every rose offered in "miss me" joins this list; the newest one is the one the letter offers
     var ROSES=[
       {id:'r1',name:'The first rose',from:'September 2026',kind:'svg'},
-      {id:'r2',name:'Two roses, tied in gold',from:'October 2026',kind:'pixel',src:'img/roses/r2.png',w:94,h:130}
+      {id:'r2',name:'Two roses, tied in gold',from:'October 2026',kind:'pixel',src:'img/roses/r2.png',w:94,h:130},
+      {id:'r3',name:'The ice rose',from:'November 2026',kind:'pixel',src:'img/roses/r3.png',w:94,h:130,line:'Two continents, one dua.',keep:'Keep it',yours:'It’s yours ♥'}
     ];
     var OFFER=ROSES[ROSES.length-1];
-    function roseBook(){var k=[];try{k=JSON.parse(localStorage.getItem('yomna-roses')||'[]')||[];}catch(e){}if(k.indexOf('r1')<0)k.unshift('r1');return k;}
+    function roseBook(){var k=[];try{k=JSON.parse(localStorage.getItem('yomna-roses')||'[]')||[];}catch(e){}if(k.indexOf('r1')<0)k.unshift('r1');for(var o=0;o<ROSES.length-1;o++)if(k.indexOf(ROSES[o].id)<0)k.splice(o,0,ROSES[o].id);return k;}
     function keepRose(id){var k=roseBook();if(k.indexOf(id)<0){k.push(id);try{localStorage.setItem('yomna-roses',JSON.stringify(k));}catch(e){}}}
     function kept(){return roseBook().indexOf(OFFER.id)>=0;}
     function roseSeen(){try{return +localStorage.getItem('yomna-roses-seen')||0;}catch(e){return 0;}}
@@ -2038,9 +2090,9 @@ count();setTimeout(count,1500);})();</script>
       bEl.innerHTML='';letter.classList.add('rose-mode');
       var stg=document.createElement('div');stg.className='rose-stage px-stage';var halo=document.createElement('div');halo.className='halo';stg.appendChild(halo);
       var wrap=document.createElement('div');wrap.className='px-wrap';var cv=document.createElement('canvas');cv.width=OFFER.w;cv.height=OFFER.h;cv.className='px-rose';wrap.appendChild(cv);stg.appendChild(wrap);bEl.appendChild(stg);
-      var txt=document.createElement('div');txt.className='miss-too';txt.textContent='I miss you too.';bEl.appendChild(txt);
+      var txt=document.createElement('div');txt.className='miss-too';txt.textContent='I miss you too.';bEl.appendChild(txt);if(OFFER.line){var ln=document.createElement('div');ln.className='rose-no go';ln.style.cssText='font-style:italic;opacity:.9';ln.textContent=OFFER.line;bEl.appendChild(ln);}
       var no=document.createElement('div');no.className='rose-no';no.textContent='No. '+ROSES.length+' for your collection';bEl.appendChild(no);
-      var keep=document.createElement('button');keep.type='button';keep.className='keep-rose';keep.textContent=kept()?'They’re yours ♥':'Keep them';if(kept())keep.classList.add('kept');bEl.appendChild(keep);
+      var keep=document.createElement('button');keep.type='button';keep.className='keep-rose';keep.textContent=kept()?(OFFER.yours||'They’re yours ♥'):(OFFER.keep||'Keep them');if(kept())keep.classList.add('kept');bEl.appendChild(keep);
       var see=document.createElement('button');see.type='button';see.className='see-roses';see.innerHTML='see your roses <span>→</span>';if(kept())see.classList.add('on');bEl.appendChild(see);
       see.onclick=function(){hide();setTimeout(openCase,500);};
       if(quiet)return;
@@ -2051,7 +2103,7 @@ count();setTimeout(count,1500);})();</script>
         var px=[];for(var y=0;y<H;y++)for(var x=0;x<W;x++){var k=(y*W+x)*4;if(src[k+3]>0)px.push([k,(H-y)+Math.random()*7+Math.abs(x-W/2)*.04]);}
         px.sort(function(a,b){return a[1]-b[1];});order=new Int32Array(px.length);px.forEach(function(p,j){order[j]=p[0];});N=order.length;};
       img.src=OFFER.src;
-      var t0=performance.now(),GROW=reduce?0:2600,done=false,rGate=gate60(),tx=0,ty=0,txT=0,tyT=0;
+      var t0=performance.now(),GROW=reduce?0:1100,done=false,rGate=gate60(),tx=0,ty=0,txT=0,tyT=0;
       stg.addEventListener('pointermove',function(e){var r=stg.getBoundingClientRect();txT=((e.clientX-r.left)/r.width-.5)*2;tyT=((e.clientY-r.top)/r.height-.5)*2;});
       stg.addEventListener('pointerleave',function(){txT=0;tyT=0;});
       setTimeout(function(){stg.classList.add('bloomed');},200);
@@ -2069,7 +2121,7 @@ count();setTimeout(count,1500);})();</script>
           tw=tw.filter(function(s){s.a-=.05;if(s.a<=0)return false;var x=(s.k/4)%W,y=Math.floor(s.k/4/W);cx.fillStyle='rgba(255,246,220,'+(s.a*.9).toFixed(2)+')';cx.fillRect(x,y,1,1);return true;});}
         tx+=(txT-tx)*.08;ty+=(tyT-ty)*.08;wrap.style.transform='rotateY('+(tx*12).toFixed(2)+'deg) rotateX('+(-ty*8).toFixed(2)+'deg)';
       })(t0);
-      keep.onclick=function(){if(keep.classList.contains('kept'))return;keepRose(OFFER.id);keep.classList.add('kept');keep.textContent='They’re yours ♥';see.classList.add('on');
+      keep.onclick=function(){if(keep.classList.contains('kept'))return;keepRose(OFFER.id);keep.classList.add('kept');keep.textContent=OFFER.yours||'They’re yours ♥';see.classList.add('on');
         var from=cv.getBoundingClientRect(),fly=document.createElement('img');fly.src=cv.toDataURL();fly.className='rose-fly px-fly';
         fly.style.cssText='left:'+from.left+'px;top:'+from.top+'px;width:'+from.width+'px;height:'+from.height+'px';document.body.appendChild(fly);wrap.style.opacity='0';snd('pop');
         var r=keep.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,true);
@@ -2132,13 +2184,14 @@ count();setTimeout(count,1500);})();</script>
       var fb=document.getElementById('letter-fold');inkA.push(fb.animate([{opacity:0,transform:'translateY(10px) scale(.94)'},{opacity:1,transform:'none'}],{duration:900,delay:letter.classList.contains('rose-mode')?Math.max(t+600,5600):t+600,easing:'cubic-bezier(.2,.8,.3,1.2)',fill:'backwards'}));
       var pr=letter.querySelector('.pressed');if(pr){var lw=letter.offsetWidth,lh=letter.offsetHeight,sx=lw*.42,sy=-lh*.6;
         inkA.push(pr.animate([{transform:'translate('+sx+'px,'+sy+'px) rotate(20deg)',opacity:0},{opacity:.94,offset:.12},{transform:'translate('+(sx*.55)+'px,'+(sy*.62)+'px) rotate(-30deg)',offset:.4},{transform:'translate('+(sx*.3)+'px,'+(sy*.3)+'px) rotate(6deg)',offset:.68},{transform:'translate(0,0) rotate(-42deg)',opacity:.94}],
-          {duration:2800,delay:Math.max(900,t-2200),easing:'ease-in-out',fill:'backwards'}));}}
+          {duration:2800,delay:Math.max(900,t-2200),easing:'ease-in-out',fill:'backwards'}));}inkA.forEach(function(a){try{a.playbackRate=3.2;}catch(e){}});}
     function inkDone(){inkA.forEach(function(a){try{a.finish();}catch(e){}});}
 
     /* ---------- the sequence ---------- */
     var timers=[],anims=[],phase=null,cur=null,lastBtn=null;
-    function T(fn,ms){timers.push(setTimeout(fn,ms));}
-    function A(e,kf,o){var a=e.animate(kf,Object.assign({fill:'forwards'},o));anims.push(a);return a;}
+    var SPD=.38; // fast opening: every step of the sequence runs at this fraction of its old time
+    function T(fn,ms){timers.push(setTimeout(fn,ms*SPD));}
+    function A(e,kf,o){o=Object.assign({fill:'forwards'},o);if(o.duration)o.duration*=SPD;if(o.delay)o.delay*=SPD;var a=e.animate(kf,o);anims.push(a);return a;}
     function sweep(){timers.forEach(clearTimeout);timers=[];stage.classList.remove('wait');advance=null;anims.forEach(function(a){try{a.cancel();}catch(e){}});anims=[];stage.innerHTML='';}
     function makeFold(x,y,w,h,open){var f=document.createElement('div');f.className='fold';f.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';
       f.innerHTML='<div class="fp mid"><i class="pf"></i></div><div class="fp bot"><i class="pf"><i></i></i><i class="pb"></i></div><div class="fp top"><i class="pf"><i></i></i><i class="pb"></i></div>';
