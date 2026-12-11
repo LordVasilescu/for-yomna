@@ -1,0 +1,35 @@
+/* Winter in Alexandria: December mode for the whole site. © 2026 Mathew */
+#w-rain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#w-mist{position:fixed;left:-10%;right:-10%;bottom:0;height:38vh;pointer-events:none;z-index:0;
+  background:radial-gradient(60% 100% at 30% 100%,rgba(196,186,236,.16),transparent 70%),
+             radial-gradient(50% 90% at 75% 100%,rgba(176,196,240,.13),transparent 70%);
+  animation:w-drift 38s ease-in-out infinite alternate;opacity:0;transition:opacity 3s}
+:root.winter-on #w-mist{opacity:1}
+:root[data-mode="day"] #w-mist{filter:saturate(.6) brightness(1.15)}
+@keyframes w-drift{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+
+/* frost growing in from the four corners of the window */
+.w-frost{position:fixed;width:min(34vw,380px);height:min(34vw,380px);pointer-events:none;z-index:40;
+  opacity:0;transition:opacity 5s ease;mix-blend-mode:screen}
+.w-frost.on{opacity:.55}
+:root[data-mode="day"] .w-frost.on{opacity:.75;mix-blend-mode:normal}
+.w-frost.tl{top:0;left:0}.w-frost.tr{top:0;right:0;transform:scaleX(-1)}
+.w-frost.bl{bottom:0;left:0;transform:scaleY(-1)}.w-frost.br{bottom:0;right:0;transform:scale(-1,-1)}
+
+/* raindrops on the glass over the hero painting */
+#w-glass{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;border-radius:inherit}
+
+/* frosted HUD and cards */
+:root.winter-on .hud{box-shadow:var(--shadow),inset 0 0 0 1px rgba(200,190,255,.35),0 0 18px rgba(170,160,255,.18)}
+:root.winter-on .hud::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 40%)}
+:root.winter-on .hud{position:relative}
+.w-pill{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 Fredoka,sans-serif;letter-spacing:.02em;
+  padding:6px 11px;border-radius:999px;color:#EDE8FF;background:linear-gradient(135deg,#5B3FA0,#3A2E78);
+  box-shadow:inset 0 0 0 1px rgba(220,210,255,.35);white-space:nowrap;cursor:pointer;border:0}
+.w-pill .ar{font:700 13px/1 Cairo,sans-serif}
+.w-pill.off{opacity:.55;filter:grayscale(.5)}
+:root.winter-on section{box-shadow:var(--frame,none),0 0 0 1px rgba(190,180,250,.12)}
+
+@media (max-width:640px){.w-frost{width:44vw;height:44vw}.w-pill .ar{display:none}}
+@media (prefers-reduced-motion:reduce){#w-mist{animation:none}}
